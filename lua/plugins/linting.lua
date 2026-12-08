@@ -1,33 +1,47 @@
 local plugin = {
   "mfussenegger/nvim-lint",
-  event = { "BufReadPre", "BufNewFile" },
-  init = function()
-    vim.keymap.set("n", "<leader>cl", function()
-      require("lint").try_lint()
-    end, { desc = "Trigger linting for current file" })
-  end,
+  event = { "BufReadPre", "BufNewFile", "BufWritePost" },
+  keys = {
+    {
+      "<leader>cl",
+      function()
+        require("lint").try_lint()
+      end,
+      mode = "n",
+      desc = "Trigger linting for current file",
+    },
+  },
   config = function()
     local lint = require "lint"
 
     lint.linters_by_ft = {
-      ansible = { "ansible_lint" },
       bash = { "shellcheck" },
-      dockerfile = { "hadolint" },
-      javascript = { "eslint_d" },
-      javascriptreact = { "eslint_d" },
-      markdown = { "markdownlint" },
+      c = { "cppcheck" },
+      cpp = { "cppcheck" },
+      make = { "checkmake" },
       python = { "ruff" },
-      typescript = { "eslint_d" },
-      typescriptreact = { "eslint_d" },
-      yaml = { "yamllint" },
+    }
+
+    -- Ajusta argumentos do cppcheck para silenciar falsos positivos de headers do sistema
+    local cppcheck = lint.linters.cppcheck
+    cppcheck.args = {
+      "--enable=warning,style,performance,portability",
+      "--template={file}:{line}:{column}: [{id}] {severity}: {message}",
+      "--inline-suppr",
+      "--suppress=missingIncludeSystem",
+      "--quiet",
     }
 
     local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
 
-    vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
+    -- Roda cppcheck e demais linters apenas ao abrir e ao salvar o arquivo
+    vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost" }, {
       group = lint_augroup,
       callback = function()
-        lint.try_lint()
+        -- Evita rodar lint em buffers especiais (help, terminal, etc.)
+        if vim.bo.buftype == "" then
+          lint.try_lint()
+        end
       end,
     })
   end,

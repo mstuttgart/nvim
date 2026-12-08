@@ -37,10 +37,10 @@ Wekcome to my [Neovim](https://neovim.io/) configuration.
 - Autocompletion with [nvim-cmp](https://github.com/hrsh7th/nvim-cmp)
 - Formatting with [conform.nvim](https://github.com/stevearc/conform.nvim)
 - Asynchronous linter with [nvim-lint](https://github.com/mfussenegger/nvim-lint)
-- Snippets with [LuaSnip](https://github.com/L3MON4D3/LuaSnip) and [friendly-snippets](https://github.com/rafamadriz/friendly-snippets)
-- Fuzzy find with [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) and [fzf-lua](https://github.com/ibhagwan/fzf-lua)
+- Snippets with [LuaSnip](https://github.com/L3MON4D3/LuaSnip)
+- Fuzzy find with [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim), [telescope-fzf-native](https://github.com/nvim-telescope/telescope-fzf-native.nvim), and [live-grep-args](https://github.com/nvim-telescope/telescope-live-grep-args.nvim)
 
-I use this config. for my work as Full Stack Developer and for my hobby projects. Come with batteries included for Python, Javascript (Vanilla and Vuejs), Typescrypt, Bash, Markdown, XML, JSON, TOML and YAML (Ansible).
+The configured language servers are clangd (C/C++), mesonlsp, pyright (Python), bashls, lua_ls, and lemminx (XML). Formatters and linters are separately configured for Bash, C/C++, Lua, Meson, Python, TOML, XML, YAML, and Make.
 
 > [!IMPORTANT]
 > The intention of this configuration was never to be a fully customizable "distribution" like NvChad, LazyVim, etc. Use it for your inspiration
@@ -51,7 +51,7 @@ I use this config. for my work as Full Stack Developer and for my hobby projects
 ## Requirements
 
 > [!NOTE]
-> Install requires Neovim 0.9+. 
+> Install requires Neovim 0.11+.
 
 > [!CAUTION]
 > Always review the code before installing a configuration.
@@ -62,6 +62,7 @@ I use this config. for my work as Full Stack Developer and for my hobby projects
 - [Python3](https://www.python.org/) and [PIP](https://pip.pypa.io/en/stable/installation/) - to install formatters and linters.
 - [ripgrep (rg)](https://github.com/BurntSushi/ripgrep) - to search patterns with [nvim-telescope](https://github.com/nvim-telescope/telescope.nvim).
 - [fd](https://github.com/sharkdp/fd) - to find files with [nvim-telescope](https://github.com/nvim-telescope/telescope.nvim).
+- [Cppcheck](https://cppcheck.sourceforge.io/) - required on `PATH` for C/C++ linting; install it with your system package manager (on Debian/Ubuntu: `sudo apt install cppcheck`).
 - [lazygit](https://github.com/jesseduffield/lazygit) **_(optional)_**.
 - a **C** compiler for [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter#requirements).
 
@@ -98,125 +99,41 @@ The main features and plugins provided by this setup are as follows:
 
 <details><summary> <b>Plugins (Click to expand!)</b></summary>
 
-#### bars-and-lines
+#### Interface
 
-+ [SmiteshP/nvim-navic](https://dotfyle.com/plugins/SmiteshP/nvim-navic)
-+ [utilyre/barbecue.nvim](https://dotfyle.com/plugins/utilyre/barbecue.nvim)
-#### colorscheme
+- [bufferline.nvim](https://github.com/akinsho/bufferline.nvim), [dropbar.nvim](https://github.com/Bekaboo/dropbar.nvim), [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim), [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua)
+- [catppuccin](https://github.com/catppuccin/nvim), [everforest](https://github.com/neanias/everforest-nvim)
+- [dressing.nvim](https://github.com/stevearc/dressing.nvim), [noice.nvim](https://github.com/folke/noice.nvim)
 
-+ [shaunsingh/nord.nvim](https://dotfyle.com/plugins/shaunsingh/nord.nvim)
-+ [sainnhe/gruvbox-material](https://dotfyle.com/plugins/sainnhe/gruvbox-material)
-+ [catppuccin/nvim](https://dotfyle.com/plugins/catppuccin/nvim)
-+ [neanias/everforest-nvim](https://dotfyle.com/plugins/neanias/everforest-nvim)
-#### comment
+#### Editing
 
-+ [echasnovski/mini.comment](https://dotfyle.com/plugins/echasnovski/mini.comment)
-+ [danymat/neogen](https://dotfyle.com/plugins/danymat/neogen)
-#### completion
+- [nvim-cmp](https://github.com/hrsh7th/nvim-cmp), [LuaSnip](https://github.com/L3MON4D3/LuaSnip), [nvim-autopairs](https://github.com/windwp/nvim-autopairs)
+- [ts-comments.nvim](https://github.com/folke/ts-comments.nvim), [mini.cursorword](https://github.com/nvim-mini/mini.cursorword), [mini.indentscope](https://github.com/nvim-mini/mini.indentscope), [neogen](https://github.com/danymat/neogen)
 
-+ [hrsh7th/nvim-cmp](https://dotfyle.com/plugins/hrsh7th/nvim-cmp)
-#### cursorline
+#### Development
 
-+ [echasnovski/mini.cursorword](https://dotfyle.com/plugins/echasnovski/mini.cursorword)
-#### editing-support
+- [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig), [mason.nvim](https://github.com/mason-org/mason.nvim), [mason-tool-installer.nvim](https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim)
+- [conform.nvim](https://github.com/stevearc/conform.nvim), [nvim-lint](https://github.com/mfussenegger/nvim-lint), [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)
+- [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim), [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter), [outline.nvim](https://github.com/hedyhli/outline.nvim)
 
-+ [windwp/nvim-autopairs](https://dotfyle.com/plugins/windwp/nvim-autopairs)
-#### file-explorer
+#### Utilities
 
-+ [nvim-tree/nvim-tree.lua](https://dotfyle.com/plugins/nvim-tree/nvim-tree.lua)
-#### formatting
-
-+ [stevearc/conform.nvim](https://dotfyle.com/plugins/stevearc/conform.nvim)
-#### fuzzy-finder
-
-+ [nvim-telescope/telescope.nvim](https://dotfyle.com/plugins/nvim-telescope/telescope.nvim)
-#### git
-
-+ [lewis6991/gitsigns.nvim](https://dotfyle.com/plugins/lewis6991/gitsigns.nvim)
-+ [kdheepak/lazygit.nvim](https://dotfyle.com/plugins/kdheepak/lazygit.nvim)
-#### icon
-
-+ [nvim-tree/nvim-web-devicons](https://dotfyle.com/plugins/nvim-tree/nvim-web-devicons)
-#### indent
-
-+ [echasnovski/mini.indentscope](https://dotfyle.com/plugins/echasnovski/mini.indentscope)
-#### keybinding
-
-+ [folke/which-key.nvim](https://dotfyle.com/plugins/folke/which-key.nvim)
-+ [max397574/better-escape.nvim](https://dotfyle.com/plugins/max397574/better-escape.nvim)
-#### lsp
-
-+ [mfussenegger/nvim-lint](https://dotfyle.com/plugins/mfussenegger/nvim-lint)
-+ [nvimtools/none-ls.nvim](https://dotfyle.com/plugins/nvimtools/none-ls.nvim)
-+ [neovim/nvim-lspconfig](https://dotfyle.com/plugins/neovim/nvim-lspconfig)
-+ [hedyhli/outline.nvim](https://dotfyle.com/plugins/hedyhli/outline.nvim)
-+ [onsails/lspkind.nvim](https://dotfyle.com/plugins/onsails/lspkind.nvim)
-#### lsp-installer
-
-+ [williamboman/mason.nvim](https://dotfyle.com/plugins/williamboman/mason.nvim)
-#### markdown-and-latex
-
-+ [iamcco/markdown-preview.nvim](https://dotfyle.com/plugins/iamcco/markdown-preview.nvim)
-#### nvim-dev
-
-+ [MunifTanjim/nui.nvim](https://dotfyle.com/plugins/MunifTanjim/nui.nvim)
-+ [nvim-lua/plenary.nvim](https://dotfyle.com/plugins/nvim-lua/plenary.nvim)
-#### plugin-manager
-
-+ [folke/lazy.nvim](https://dotfyle.com/plugins/folke/lazy.nvim)
-#### preconfigured
-
-+ [AstroNvim/AstroNvim](https://dotfyle.com/plugins/AstroNvim/AstroNvim)
-#### scrolling
-
-+ [karb94/neoscroll.nvim](https://dotfyle.com/plugins/karb94/neoscroll.nvim)
-#### search
-
-+ [nvim-pack/nvim-spectre](https://dotfyle.com/plugins/nvim-pack/nvim-spectre)
-#### session
-
-+ [rmagatti/auto-session](https://dotfyle.com/plugins/rmagatti/auto-session)
-#### snippet
-
-+ [rafamadriz/friendly-snippets](https://dotfyle.com/plugins/rafamadriz/friendly-snippets)
-+ [L3MON4D3/LuaSnip](https://dotfyle.com/plugins/L3MON4D3/LuaSnip)
-#### split-and-window
-
-+ [echasnovski/mini.bufremove](https://dotfyle.com/plugins/echasnovski/mini.bufremove)
-#### statusline
-
-+ [nvim-lualine/lualine.nvim](https://dotfyle.com/plugins/nvim-lualine/lualine.nvim)
-#### syntax
-
-+ [nvim-treesitter/nvim-treesitter-textobjects](https://dotfyle.com/plugins/nvim-treesitter/nvim-treesitter-textobjects)
-+ [kylechui/nvim-surround](https://dotfyle.com/plugins/kylechui/nvim-surround)
-+ [nvim-treesitter/nvim-treesitter](https://dotfyle.com/plugins/nvim-treesitter/nvim-treesitter)
-#### tabline
-
-+ [akinsho/bufferline.nvim](https://dotfyle.com/plugins/akinsho/bufferline.nvim)
-#### utility
-
-+ [folke/noice.nvim](https://dotfyle.com/plugins/folke/noice.nvim)
-+ [rcarriga/nvim-notify](https://dotfyle.com/plugins/rcarriga/nvim-notify)
-+ [stevearc/dressing.nvim](https://dotfyle.com/plugins/stevearc/dressing.nvim)
+- [which-key.nvim](https://github.com/folke/which-key.nvim), [better-escape.nvim](https://github.com/max397574/better-escape.nvim), [neoscroll.nvim](https://github.com/karb94/neoscroll.nvim)
+- [plenary.nvim](https://github.com/nvim-lua/plenary.nvim), [mini.bufremove](https://github.com/nvim-mini/mini.bufremove)
 
 </details>
 
 <details><summary> <b>LSP (Click to expand!)</b></summary>
 
-+ ansiblels
-+ bashls
-+ cssls
-+ html
-+ lemminx
-+ lua_ls
-+ marksman
-+ pyright
-+ svelte
-+ tsserver
+- clangd
+- mesonlsp
+- pyright
+- bashls
+- lua_ls
+- lemminx
 
 </details>
 
 ## Credits
 
-Copyright (C) 2023-2024 by Michell Stuttgart
+Copyright (C) 2023-2026 by Michell Stuttgart

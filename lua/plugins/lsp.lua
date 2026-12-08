@@ -3,45 +3,49 @@ local plugins = {
   "neovim/nvim-lspconfig",
   event = "VeryLazy",
   dependencies = {
+    "mason-org/mason.nvim",
     "WhoIsSethDaniel/mason-tool-installer.nvim",
     "hrsh7th/cmp-nvim-lsp",
   },
   config = function()
-    local lspconfig = require "lspconfig"
+    -- 1. Configuração moderna de diagnósticos
+    vim.diagnostic.config {
+      underline = true,
+      update_in_insert = false,
+      virtual_text = { spacing = 4, prefix = "●" },
+      severity_sort = true,
+    }
 
+    -- 2. Capabilities globais aplicadas a TODOS os servidores (*)
     local capabilities = vim.lsp.protocol.make_client_capabilities()
     capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
 
-    vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(vim.lsp.diagnostic.on_publish_diagnostics, {
-      undercurl = true,
-      update_is = false,
-      virtual_text = { spacing = 4, prefix = "●" },
-      severity_sort = true,
+    vim.lsp.config("*", {
+      capabilities = capabilities,
     })
 
-    vim.cmd [[highlight DiagnosticUnderlineError cterm=undercurl gui=undercurl guisp=undercurl]]
+    -- 3. Configuração específica para o clangd
+    vim.lsp.config("clangd", {
+      cmd = {
+        "clangd",
+        "--background-index",
+        "--clang-tidy",
+        "--header-insertion=iwyu",
+        "--completion-style=detailed",
+      },
+    })
 
-    -- list of servers configured with default config.
+    -- 4. Habilita todos os servidores desejados
     local servers = {
-      "html",
-      "cssls",
+      "clangd",
+      "mesonlsp",
       "pyright",
       "bashls",
-      "ansiblels",
       "lua_ls",
       "lemminx",
-      "taplo",
-      "dockerls",
-      "docker_compose_language_service",
-      "vuels",
     }
 
-    -- lsps with default config
-    for _, lsp in ipairs(servers) do
-      lspconfig[lsp].setup {
-        capabilities = capabilities,
-      }
-    end
+    vim.lsp.enable(servers)
   end,
 }
 

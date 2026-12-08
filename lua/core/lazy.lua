@@ -2,19 +2,16 @@
 
 local opts = {
   ui = {
-    custom_keys = { false },
+    border = "rounded",
+    custom_keys = {},
   },
   install = {
-    -- try to load one of these colorschemes when starting an installation during startup
-    colorscheme = { "everforest" },
-    -- install missing plugins on startup. This doesn't increase startup time.
+    colorscheme = { "catppuccin", "everforest" },
     missing = true,
   },
   defaults = {
     lazy = false,
-    -- It's recommended to leave version=false for now, since a lot the plugin that support versioning,
-    -- have outdated releases, which may break your Neovim install.
-    version = false, -- always use the latest git commit
+    version = false,
   },
   change_detection = {
     notify = false,
@@ -60,7 +57,7 @@ local opts = {
 
 local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
 
-if not vim.loop.fs_stat(lazypath) then
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
   vim.fn.system {
     "git",
     "clone",
@@ -73,5 +70,4 @@ end
 
 vim.opt.rtp:prepend(vim.env.LAZY or lazypath)
 
--- -- Load the plugins and options
 require("lazy").setup("plugins", opts)

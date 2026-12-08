@@ -1,68 +1,85 @@
 local plugin = {
   "stevearc/conform.nvim",
-  event = { "BufReadPre", "BufNewFile" },
-  init = function()
-    vim.keymap.set({ "n", "v" }, "<leader>cf", function()
-      require("conform").format {
-        lsp_fallback = false,
-        async = true,
-        timeout_ms = 5000,
-      }
-    end, { desc = "Format file or range (in visual mode)" })
-
-    vim.keymap.set(
-      { "n", "v" },
+  event = { "BufReadPre", "BufNewFile", "BufWritePre" },
+  cmd = { "ConformInfo", "AutoFormatToggle" },
+  keys = {
+    {
+      "<leader>cf",
+      function()
+        require("conform").format {
+          lsp_format = "never",
+          async = true,
+          timeout_ms = 5000,
+        }
+      end,
+      mode = { "n", "v" },
+      desc = "Format file or range",
+    },
+    {
       "<leader>cF",
-      "<cmd>AutoFormatToogle<cr>",
-      { desc = "Format file or range (in visual mode)" }
-    )
-  end,
+      "<cmd>AutoFormatToggle<cr>",
+      mode = { "n" },
+      desc = "Toggle autoformat-on-save",
+    },
+  },
   config = function()
-    require("conform").setup {
+    local conform = require "conform"
 
+    -- Autoformat desativado por padrão
+    vim.g.disable_autoformat = true
+
+    conform.setup {
       formatters_by_ft = {
-        astro = { "prettier" },
         bash = { "shfmt" },
-        css = { "prettier" },
-        html = { "prettier" },
-        javascript = { "prettier" },
-        json = { "prettier" },
+        c = { "clang-format" },
+        cpp = { "clang-format" },
         lua = { "stylua" },
-        markdown = { "prettier" },
+        meson = { "meson" },
         python = { "isort", "black" },
         toml = { "taplo" },
-        typescript = { "prettier" },
-        vue = { "prettier" },
         xml = { "xmlformat" },
         yaml = { "prettier" },
       },
 
+      -- Customizações de formatadores integradas diretamente no setup
+      formatters = {
+        xmlformat = {
+          prepend_args = { "--blanks", "--indent", "4", "--selfclose" },
+        },
+        black = {
+          prepend_args = { "--line-length", "120" },
+        },
+      },
+
       format_on_save = function(bufnr)
-        -- Disable with a global or buffer-local variable
-        if vim.g.disable_autoformat then
+        local disabled = vim.b[bufnr].disable_autoformat
+        if disabled == nil then
+          disabled = vim.g.disable_autoformat
+        end
+        if disabled then
           return
         end
-        return { timeout_ms = 500, lsp_fallback = true }
+        return { timeout_ms = 500, lsp_format = "fallback" }
       end,
     }
 
-    -- autoformat default is desable
-    vim.g.disable_autoformat = true
-
-    vim.api.nvim_create_user_command("AutoFormatToogle", function(args)
-      vim.g.disable_autoformat = not vim.g.disable_autoformat
+    vim.api.nvim_create_user_command("AutoFormatToggle", function(args)
+      if args.bang then
+        -- AutoFormatToggle! alterna apenas para o buffer atual
+        local disabled = vim.b.disable_autoformat
+        if disabled == nil then
+          disabled = vim.g.disable_autoformat
+        end
+        vim.b.disable_autoformat = not disabled
+        vim.notify("Buffer autoformat: " .. (vim.b.disable_autoformat and "OFF" or "ON"))
+      else
+        vim.g.disable_autoformat = not vim.g.disable_autoformat
+        vim.notify("Global autoformat: " .. (vim.g.disable_autoformat and "OFF" or "ON"))
+      end
     end, {
-      desc = "Disable autoformat-on-save",
+      desc = "Toggle autoformat-on-save",
       bang = true,
     })
-
-    require("conform").formatters.xmlformat = {
-      prepend_args = { "--blanks", "--indent", "4", "--selfclose" },
-    }
-
-    require("conform").formatters.black = {
-      prepend_args = { "--line-length", "120" },
-    }
   end,
 }
 

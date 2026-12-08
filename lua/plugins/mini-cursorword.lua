@@ -1,6 +1,6 @@
 -- cursorword
 local plugin = {
-  "echasnovski/mini.cursorword",
+  "nvim-mini/mini.cursorword",
   event = "VeryLazy",
   version = "*",
   config = function()

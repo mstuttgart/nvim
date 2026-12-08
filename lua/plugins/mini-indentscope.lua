@@ -1,6 +1,6 @@
 -- plugin to visualize and operate on indent scope.
 local plugin = {
-  "echasnovski/mini.indentscope",
+  "nvim-mini/mini.indentscope",
   version = false,
   event = {
     "BufReadPre",
@@ -13,6 +13,7 @@ local plugin = {
   init = function()
     vim.api.nvim_create_autocmd("FileType", {
       pattern = {
+        "NvimTree",
         "alpha",
         "dashboard",
         "help",

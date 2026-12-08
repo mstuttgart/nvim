@@ -11,7 +11,7 @@ opt.number = true -- shows absolute line number on cursor line (when relative nu
 opt.tabstop = 2 -- 2 spaces for tabs (prettier default)
 opt.shiftwidth = 2 -- 2 spaces for indent width
 opt.expandtab = true -- expand tab to spaces
-opt.autoindent = true -- copy indent from current line when starting new one
+opt.autoindent = true -- copy indent from current line when starting a new one
 
 -- line wrapping
 opt.wrap = false -- disable line wrapping
@@ -24,21 +24,19 @@ opt.smartcase = true -- if you include mixed case in your search, assumes you wa
 opt.cursorline = true -- highlight the current cursor line
 
 -- appearance
-
--- turn on termguicolors for colorscheme to work
 opt.termguicolors = true
-opt.showmode = false -- hide mode (mode is already show in lualine bar)
-opt.signcolumn = "yes" -- show sign column so that text doesn't shift
+opt.showmode = false -- mode is already shown in lualine
+opt.signcolumn = "yes" -- keep the sign column from shifting text
 
 -- backspace
-opt.backspace = "indent,eol,start" -- allow backspace on indent, end of line or insert mode start position
+opt.backspace = "indent,eol,start"
 
 -- clipboard
-opt.clipboard = "unnamedplus" -- use system clipboard as default register
+opt.clipboard = "unnamedplus"
 
 -- split windows
-opt.splitright = true -- split vertical window to the right
-opt.splitbelow = true -- split horizontal window to the bottom
+opt.splitright = true
+opt.splitbelow = true
 
 -- turn off swapfile
 opt.swapfile = false

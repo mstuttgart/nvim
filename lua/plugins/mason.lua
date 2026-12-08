@@ -2,7 +2,7 @@
 local plugins = {
   "WhoIsSethDaniel/mason-tool-installer.nvim",
   dependencies = {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
   },
   config = function()
     -- setup mason settings
@@ -19,45 +19,27 @@ local plugins = {
     require("mason-tool-installer").setup {
       ensure_installed = {
         -- lsp
-        "ansible-language-server",
-        "astro-language-server",
         "bash-language-server",
-        "css-lsp",
-        "docker-compose-language-service",
-        "dockerfile-language-server",
-        "html-lsp",
+        "clangd",
         "lemminx",
         "lua-language-server",
         "marksman",
+        "mesonlsp",
         "pyright",
-        "taplo",
-        "typescript-language-server",
-        "vue-language-server",
-        "yaml-language-server",
 
         -- linters
-        "ansible-lint",
-        "eslint_d",
-        "markdownlint",
-        "prettier",
-        "hadolint", -- dockerfile lint
+        "checkmake",
         "ruff", -- python lint
         "shellcheck",
-        "yamllint",
 
         -- formatters
         "black",
+        "clang-format",
         "isort",
-        "prettier",
         "shfmt",
         "stylua",
-        "yamlfmt",
-        "taplo",
         "xmlformatter",
       },
-
-      -- auto-install configured servers (with lspconfig)
-      automatic_installation = true,
     }
   end,
 }

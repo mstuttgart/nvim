@@ -1,25 +1,31 @@
--- A file explorer tree for neovim written in lua
-
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
-
-local plugins = {
+return {
   "nvim-tree/nvim-tree.lua",
-  cmd = { "NvimTreeToggle", "NvimTreeFocus" },
+  version = "*",
+  lazy = false, -- Recomendado pela doc oficial do nvim-tree
   dependencies = {
     "nvim-tree/nvim-web-devicons",
   },
   keys = {
-    { "<leader>ef", "<cmd> NvimTreeFocus <CR>", desc = "Focus NvimTree" },
-    { "<leader>et", "<cmd> NvimTreeToggle <CR>", desc = "Toogle NvimTree" },
-    { "<leader>ee", "<cmd> NvimTreeFindFile <CR>", desc = "NvimTree open with current File" },
-    { "<leader>er", "<cmd> NvimTreeRefresh <CR>", desc = "NvimTree Refresh" },
-    { "<leader>ec", "<cmd> NvimTreeCollapse<CR>", desc = "Collapse Nvim Tree" },
+    { "<leader>ef", "<cmd>NvimTreeFocus<CR>", desc = "Focus NvimTree" },
+    { "<leader>et", "<cmd>NvimTreeToggle<CR>", desc = "Toggle NvimTree" },
+    { "<leader>ee", "<cmd>NvimTreeFindFile<CR>", desc = "NvimTree open with current File" },
+    { "<leader>er", "<cmd>NvimTreeRefresh<CR>", desc = "NvimTree Refresh" },
+    { "<leader>ec", "<cmd>NvimTreeCollapse<CR>", desc = "Collapse NvimTree" },
   },
+  init = function()
+    -- Mantém o fundo transparente do NvimTree ao trocar de tema
+    vim.api.nvim_create_autocmd("ColorScheme", {
+      group = vim.api.nvim_create_augroup("NvimTreeTransparent", { clear = true }),
+      callback = function()
+        vim.api.nvim_set_hl(0, "NvimTreeNormal", { bg = "NONE", ctermbg = "NONE" })
+        vim.api.nvim_set_hl(0, "NvimTreeEndOfBuffer", { bg = "NONE", ctermbg = "NONE" })
+      end,
+    })
+  end,
   opts = {
     filters = {
       dotfiles = false,
-      custom = { "^\\.git$", "__pycache__" },
+      custom = { "^\\.git$", "__pycache__", "^_build$" },
     },
     disable_netrw = true,
     hijack_netrw = true,
@@ -37,8 +43,8 @@ local plugins = {
       preserve_window_proportions = true,
     },
     git = {
-      enable = true, -- show git statuses
-      ignore = false, -- still show .gitignored files
+      enable = true,
+      ignore = false,
       show_on_dirs = true,
       show_on_open_dirs = true,
       timeout = 400,
@@ -98,14 +104,4 @@ local plugins = {
       },
     },
   },
-  init = function()
-    -- add theme to nvim-tree background1
-    vim.cmd "autocmd Colorscheme * highlight NvimTreeNormal guibg=NONE ctermbg=NONE"
-    vim.cmd "autocmd Colorscheme * highlight NvimTreeEndOfBuffer guibg=NONE ctermbg=NONE"
-  end,
-  config = function(_, opts)
-    require("nvim-tree").setup(opts)
-  end,
 }
-
-return plugins

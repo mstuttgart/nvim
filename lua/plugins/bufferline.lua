@@ -3,19 +3,31 @@
 local plugin = {
   "akinsho/bufferline.nvim",
   dependencies = {
-    { "echasnovski/mini.bufremove", version = "*" },
+    { "nvim-mini/mini.bufremove", version = "*" },
     "nvim-tree/nvim-web-devicons",
   },
   event = "VeryLazy",
   keys = {
-    { "<leader>bc", function() require("mini.bufremove").delete(0, false) end, desc = "Close current buffer" }, 
-    { "<leader>bc", function() require("mini.bufremove").delete(0, true) end, desc = "Close current buffer (force)" },
+    {
+      "<leader>bc",
+      function()
+        require("mini.bufremove").delete(0, false)
+      end,
+      desc = "Close current buffer",
+    },
+    {
+      "<leader>bC",
+      function()
+        require("mini.bufremove").delete(0, true)
+      end,
+      desc = "Close current buffer (force)",
+    },
     { "<leader>bD", "<Cmd>BufferLineGroupClose ungrouped<CR>", desc = "Close non-pinned buffers" },
     { "<leader>bo", "<Cmd>BufferLineCloseOthers<CR>", desc = "Close other buffers" },
     { "<leader>br", "<Cmd>BufferLineCloseRight<CR>", desc = "Close buffers to the right" },
     { "<leader>bl", "<Cmd>BufferLineCloseLeft<CR>", desc = "Close buffers to the left" },
-    { "<Tab>",      "<cmd>BufferLineCyclePrev<cr>",            desc = "Prev buffer" },
-    { "<S-Tab>",    "<cmd>BufferLineCycleNext<cr>",            desc = "Next buffer" },
+    { "<Tab>", "<Cmd>BufferLineCycleNext<CR>", desc = "Next buffer" },
+    { "<S-Tab>", "<Cmd>BufferLineCyclePrev<CR>", desc = "Prev buffer" },
   },
   opts = {
     options = {
@@ -31,7 +43,7 @@ local plugin = {
       offsets = {
         {
           filetype = "NvimTree",
-          text = "",
+          text = "File Explorer",
           highlight = "Directory",
           text_align = "left",
           separator = false,

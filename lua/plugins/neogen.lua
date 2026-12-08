@@ -1,31 +1,41 @@
 -- A better annotation generator.
 local plugin = {
   "danymat/neogen",
-  event = "VeryLazy",
   dependencies = {
     "nvim-treesitter/nvim-treesitter",
+    "L3MON4D3/LuaSnip",
   },
-  config = function()
-    require("neogen").setup {
-      enabled = true,
-      snippet_engine = "luasnip",
-      languages = {
-        python = {
-          template = {
-            annotation_convention = "google_docstrings",
-          },
+  keys = {
+    {
+      "<leader>cd",
+      function()
+        require("neogen").generate()
+      end,
+      mode = "n",
+      desc = "Generate Documentation",
+    },
+  },
+  opts = {
+    enabled = true,
+    snippet_engine = "luasnip",
+    languages = {
+      c = {
+        template = {
+          annotation_convention = "doxygen",
         },
       },
-    }
-  end,
-  init = function()
-    vim.keymap.set(
-      "n",
-      "<leader>cd",
-      ":lua require('neogen').generate()<CR>",
-      { silent = true, desc = "Generate Documentation" }
-    )
-  end,
+      cpp = {
+        template = {
+          annotation_convention = "doxygen",
+        },
+      },
+      python = {
+        template = {
+          annotation_convention = "google_docstrings",
+        },
+      },
+    },
+  },
 }
 
 return plugin

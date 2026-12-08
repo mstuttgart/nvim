@@ -1,7 +1,7 @@
 -- configure autocomplete
 local plugins = {
   "hrsh7th/nvim-cmp",
-  event = "InsertEnter",
+  event = { "InsertEnter", "CmdlineEnter" },
   dependencies = {
     -- autocomplete plugins
     "hrsh7th/cmp-buffer",
@@ -19,39 +19,67 @@ local plugins = {
   config = function()
     local cmp = require "cmp"
     local luasnip = require "luasnip"
+    local lspkind = require "lspkind"
 
     cmp.setup {
       completion = {
         keyword_length = 1,
-        completeopt = "menu,menuone",
+        completeopt = "menu,menuone,noinsert",
       },
-      snippet = { -- configure how nvim-cmp interacts with snippet engine
+      snippet = {
         expand = function(args)
           luasnip.lsp_expand(args.body)
         end,
       },
-      mapping = {
+      -- Ativa os ícones estilo VS Code (lspkind)
+      formatting = {
+        format = lspkind.cmp_format {
+          mode = "symbol_text",
+          maxwidth = 50,
+          ellipsis_char = "...",
+        },
+      },
+      mapping = cmp.mapping.preset.insert {
         ["<C-n>"] = cmp.mapping.select_next_item { behavior = cmp.SelectBehavior.Insert },
         ["<C-p>"] = cmp.mapping.select_prev_item { behavior = cmp.SelectBehavior.Insert },
         ["<C-k>"] = cmp.mapping.scroll_docs(-4),
         ["<C-j>"] = cmp.mapping.scroll_docs(4),
-        ["<C-Space>"] = cmp.mapping.complete(), -- show completion suggestions
-        ["<C-e>"] = cmp.mapping.abort(), -- close completion window
-        ["<Esc>"] = cmp.mapping.close(),
+        ["<C-Space>"] = cmp.mapping.complete(),
+        ["<C-e>"] = cmp.mapping.abort(),
         ["<CR>"] = cmp.mapping.confirm {
           behavior = cmp.ConfirmBehavior.Insert,
           select = true,
         },
       },
 
-      -- sources for autocompletion
-      sources = {
+      -- Fontes para autocompletar no código
+      sources = cmp.config.sources({
         { name = "nvim_lsp" },
-        { name = "luasnip" }, -- snippets
-        { name = "buffer" }, -- text within current buffer
-        { name = "path" }, -- file system paths
-      },
+        { name = "nvim_lua" },
+        { name = "luasnip" },
+        { name = "path" },
+      }, {
+        { name = "buffer" },
+      }),
     }
+
+    -- Autocomplete na busca (/ e ?) usando texto do buffer
+    cmp.setup.cmdline({ "/", "?" }, {
+      mapping = cmp.mapping.preset.cmdline(),
+      sources = {
+        { name = "buffer" },
+      },
+    })
+
+    -- Autocomplete na linha de comando (:) usando PATH e comandos do Neovim
+    cmp.setup.cmdline(":", {
+      mapping = cmp.mapping.preset.cmdline(),
+      sources = cmp.config.sources({
+        { name = "path" },
+      }, {
+        { name = "cmdline" },
+      }),
+    })
   end,
 }
 

@@ -20,10 +20,13 @@ local plugin = {
         lualine_c = {
           {
             "diagnostics",
-            error = " ",
-            warn = " ",
-            info = " ",
-            hint = " ",
+            -- Os ícones precisam ficar dentro de 'symbols'
+            symbols = {
+              error = " ",
+              warn = " ",
+              info = " ",
+              hint = " ",
+            },
           },
           {
             "filetype",
@@ -37,7 +40,7 @@ local plugin = {
           {
             "filename",
             path = 1,
-            symbols = { modified = "  ", readonly = "", unnamed = "" },
+            symbols = { modified = "  ", readonly = "  ", unnamed = "" },
           },
         },
         lualine_x = {
@@ -55,6 +58,20 @@ local plugin = {
             end,
             cond = function()
               return package.loaded["noice"] and require("noice").api.status.mode.has()
+            end,
+          },
+          -- Exibe os servidores LSP ativos no buffer atual (ex: clangd)
+          {
+            function()
+              local clients = vim.lsp.get_clients { bufnr = 0 }
+              if #clients == 0 then
+                return ""
+              end
+              local names = {}
+              for _, client in ipairs(clients) do
+                table.insert(names, client.name)
+              end
+              return " " .. table.concat(names, ", ")
             end,
           },
           { "encoding" },
