@@ -6,6 +6,7 @@ local options = {
         lua = {"stylua"},
         meson = {"meson"},
         python = {"isort", "black"},
+        rust = { "rust-analyzer" },
         toml = {"taplo"},
         xml = {"xmlformat"},
         yaml = {"prettier"},

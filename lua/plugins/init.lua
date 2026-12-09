@@ -1,7 +1,27 @@
 return {
     {
         "stevearc/conform.nvim",
-        event = 'BufWritePre', -- uncomment for format on save
+        event = {"BufReadPre", "BufNewFile", "BufWritePre"},
+        cmd = {"ConformInfo", "AutoFormatToggle"},
+        keys = {
+            {
+                "<leader>cf",
+                function()
+                    require("conform").format {
+                        lsp_format = "never",
+                        async = true,
+                        timeout_ms = 5000
+                    }
+                end,
+                mode = {"n", "v"},
+                desc = "Format file or range"
+            }, {
+                "<leader>cF",
+                "<cmd>AutoFormatToggle<cr>",
+                mode = {"n"},
+                desc = "Toggle autoformat-on-save"
+            }
+        },
         opts = require "configs.conform"
     }, -- These are some examples, uncomment them if you want to see them work!
     {
@@ -41,5 +61,61 @@ return {
             }
         },
         opts = require "configs.nvimtree"
+    }, 
+    -- mason-tool-installer setup
+    {
+        "WhoIsSethDaniel/mason-tool-installer.nvim",
+        dependencies = {"mason-org/mason.nvim"},
+        config = function()
+            -- setup mason settings
+            require("mason").setup {
+                ui = {
+                    icons = {
+                        package_installed = "✓",
+                        package_pending = "➜",
+                        package_uninstalled = "✗"
+                    }
+                }
+            }
+
+            require("mason-tool-installer").setup {
+                ensure_installed = {
+                    -- lsp
+                    "bash-language-server",
+                    "clangd", 
+                    "docker-compose-language-service",
+                    "dockerfile-language-server",
+                    "lemminx",
+                    "lua-language-server", 
+                    "marksman", 
+                    "mesonlsp", 
+                    "pyright",
+                    "rust-analyzer",
+                    "taplo",
+
+                    -- linters
+                    "checkmake", 
+                    "ruff", -- python lint
+                    "shellcheck", -- formatters
+                    "black", 
+                    "clang-format", 
+                    "isort", 
+                    "rustfmt",
+                    "shfmt", 
+                    "stylua",
+                    "taplo",
+                    "xmlformatter",
+
+                    -- formatters
+                    "black",
+                    "isort",
+                    "prettier",
+                    "stylua",
+                    "yamlfmt",
+                    "taplo",
+                    "xmlformatter",
+                }
+            }
+        end
     }
 }

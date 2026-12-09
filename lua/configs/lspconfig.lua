@@ -8,6 +8,8 @@ local servers = {
     "bashls",
     "lua_ls",
     "lemminx",
+    "rust_analyzer",
+    "taplo",
 }
 
 vim.lsp.config("clangd", {
