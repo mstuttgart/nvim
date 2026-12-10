@@ -13,6 +13,7 @@ local plugins = {
     src = "https://github.com/rcarriga/nvim-notify",
     name = "nvim-notify",
   },
+  { src = "https://github.com/nvim-lualine/lualine.nvim" },
 
   -- --------------------------------------------------------
   -- Dependencies
@@ -72,6 +73,7 @@ vim.pack.add(plugins, { load = true })
 -- Appearance
 require("plugins.colorscheme")
 require("plugins.notify")
+require("plugins.lualine")
 
 -- Editor
 require("plugins.telescope")
