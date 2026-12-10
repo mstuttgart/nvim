@@ -67,12 +67,15 @@ local plugins = {
 -- ============================================================
 vim.pack.add(plugins, { load = true })
 
+vim.pack.add(plugins, { load = true })
+
 -- Appearance
 require("plugins.colorscheme")
 require("plugins.notify")
 
 -- Editor
 require("plugins.telescope")
+require("plugins.nvim-tree")
 require("plugins.treesitter")
 
 -- Development
@@ -87,6 +90,10 @@ require("plugins.git")
 
 -- Keymap interface
 require("plugins.which-key")
+
+-- ============================================================
+-- Installation and loading of plugins
+-- ============================================================
 
 -- Plugin status command
 vim.api.nvim_create_user_command("PackStatus", function()

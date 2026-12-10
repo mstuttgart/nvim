@@ -1,58 +1,87 @@
--- disable netrw at the very start of your init.lua
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
+-- lua/plugins/nvim-tree.lua
+local nvim_tree = require("nvim-tree")
 
--- optionally enable 24-bit colour
-vim.opt.termguicolors = true
-
--- Mantém o fundo transparente do NvimTree ao trocar de tema
-vim.api.nvim_create_autocmd("ColorScheme", {
-  group = vim.api.nvim_create_augroup("NvimTreeTransparent", { clear = true }),
-  callback = function()
-    vim.api.nvim_set_hl(0, "NvimTreeNormal", { bg = "NONE", ctermbg = "NONE" })
-    vim.api.nvim_set_hl(0, "NvimTreeEndOfBuffer", { bg = "NONE", ctermbg = "NONE" })
-  end,
-})
-
-local config = {
-  filters = {
-    dotfiles = false,
-    custom = { "^\\.git$", "__pycache__", "^_build$" },
-  },
+nvim_tree.setup({
+  -- Netrw
   disable_netrw = true,
   hijack_netrw = true,
   hijack_cursor = true,
   hijack_unnamed_buffer_when_opening = false,
+  -- Project root
   sync_root_with_cwd = true,
+  respect_buf_cwd = false,
   update_focused_file = {
     enable = true,
     update_root = false,
   },
+  -- File filters
+  filters = {
+    dotfiles = false,
+    git_ignored = false,
+    custom = {
+      "^\\.git$",
+      "^__pycache__$",
+      "^_build$",
+      "^\\.pytest_cache$",
+      "^\\.ruff_cache$",
+      "^\\.mypy_cache$",
+    },
+  },
+  -- Window
   view = {
-    adaptive_size = true,
     side = "left",
-    width = 30,
+    width = {
+      min = 30,
+      max = 45,
+      padding = 1,
+    },
     preserve_window_proportions = true,
   },
+  -- Git integration
   git = {
     enable = true,
-    ignore = false,
     show_on_dirs = true,
     show_on_open_dirs = true,
     timeout = 400,
   },
-  filesystem_watchers = {
+  -- LSP diagnostics
+  diagnostics = {
     enable = true,
-  },
-  actions = {
-    open_file = {
-      resize_window = true,
+    show_on_dirs = true,
+    show_on_open_dirs = false,
+    debounce_delay = 100,
+    severity = {
+      min = vim.diagnostic.severity.HINT,
+      max = vim.diagnostic.severity.ERROR,
+    },
+    icons = {
+      hint = "󰌵",
+      info = "",
+      warning = "",
+      error = "",
     },
   },
+  -- Filesystem
+  filesystem_watchers = {
+    enable = true,
+    debounce_delay = 50,
+  },
+  -- File actions
+  actions = {
+    open_file = {
+      quit_on_open = false,
+      resize_window = true,
+      window_picker = {
+        enable = true,
+      },
+    },
+  },
+  -- Visual configuration
   renderer = {
     root_folder_label = false,
-    highlight_git = false,
+    highlight_git = "name",
     highlight_opened_files = "none",
+    highlight_diagnostics = "none",
     indent_markers = {
       enable = true,
       icons = {
@@ -68,7 +97,8 @@ local config = {
         file = true,
         folder = true,
         folder_arrow = false,
-        git = false,
+        git = true,
+        diagnostics = true,
       },
       glyphs = {
         default = "",
@@ -95,56 +125,37 @@ local config = {
       },
     },
   },
-}
+})
 
--- Custom on_attach function for nvim-tree
-local function my_on_attach(bufnr)
-
-  local api = require("nvim-tree.api")
-
-  local function opts(desc)
-    return { desc = "nvim-tree: " .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
-  end
-
-  -- default mappings
-  api.map.on_attach.default(bufnr)
-
-  -- custom mappings
-  local set = vim.keymap.set
-
-  -- { "<leader>ef", "<cmd>NvimTreeFocus<CR>", desc = "Focus NvimTree" },
-  --     { "<leader>et", "<cmd>NvimTreeToggle<CR>", desc = "Toggle NvimTree" },
-  --     { "<leader>ee", "<cmd>NvimTreeFindFile<CR>", desc = "NvimTree open with current File" },
-  --     { "<leader>er", "<cmd>NvimTreeRefresh<CR>", desc = "NvimTree Refresh" },
-  --     { "<leader>ec", "<cmd>NvimTreeCollapse<CR>", desc = "Collapse NvimTree" },
-  vim.keymap.set("n", "<leader>ef", "<cmd>NvimTreeFocus<CR>", opts("Focus NvimTree"))
-  --   vim.keymap.set("n", "?", api.tree.toggle_help, opts("Help"))
-end
--- empty setup using defaults
--- require("nvim-tree").setup(
---   {
---     keys = {
---       { "<leader>ef", "<cmd>NvimTreeFocus<CR>", desc = "Focus NvimTree" },
---       { "<leader>et", "<cmd>NvimTreeToggle<CR>", desc = "Toggle NvimTree" },
---       { "<leader>ee", "<cmd>NvimTreeFindFile<CR>", desc = "NvimTree open with current File" },
---       { "<leader>er", "<cmd>NvimTreeRefresh<CR>", desc = "NvimTree Refresh" },
---       { "<leader>ec", "<cmd>NvimTreeCollapse<CR>", desc = "Collapse NvimTree" },
---     },
---     -- init = function()
---     --   -- Mantém o fundo transparente do NvimTree ao trocar de tema
---     --   vim.api.nvim_create_autocmd("ColorScheme", {
---     --     group = vim.api.nvim_create_augroup("NvimTreeTransparent", { clear = true }),
---     --     callback = function()
---     --       vim.api.nvim_set_hl(0, "NvimTreeNormal", { bg = "NONE", ctermbg = "NONE" })
---     --       vim.api.nvim_set_hl(0, "NvimTreeEndOfBuffer", { bg = "NONE", ctermbg = "NONE" })
---     --     end,
---     --   })
---     -- end,
---   }
--- )
-require("nvim-tree").setup(
-  config,
-  {
-    on_attach = my_on_attach,
+-- Transparent background
+local function set_transparency()
+  local groups = {
+    "NvimTreeNormal",
+    "NvimTreeNormalNC",
+    "NvimTreeEndOfBuffer",
+    "NvimTreeWinSeparator",
+    "NvimTreeSignColumn",
   }
-)
+
+  for _, name in ipairs(groups) do
+    local hl = vim.api.nvim_get_hl(0, {
+      name = name,
+      link = false,
+    })
+
+    hl.bg = nil
+    hl.ctermbg = nil
+
+    vim.api.nvim_set_hl(0, name, hl)
+  end
+end
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = vim.api.nvim_create_augroup(
+    "NvimTreeTransparent",
+    { clear = true }
+  ),
+  callback = set_transparency,
+})
+
+set_transparency()

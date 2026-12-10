@@ -22,6 +22,7 @@ wk.add({
   { "<leader>b", group = "Buffers" },
   { "<leader>c", group = "Code" },
   { "<leader>d", group = "Diagnostics" },
+  { "<leader>e", group = "Explorer" },
   { "<leader>g", group = "Git" },
   { "<leader>l", group = "LSP" },
   { "<leader>p", group = "Packages" },

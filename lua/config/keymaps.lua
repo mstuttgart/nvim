@@ -4,7 +4,6 @@
 local set = vim.keymap.set
 local opts = { noremap = true, silent = true }
 
-
 -- Tab/Shift-Tab: Like browser tabs, feels natural
 set("n", "<Tab>", ":bnext<CR>", { desc = "Next buffer" })
 set("n", "<S-Tab>", ":bprevious<CR>", { desc = "Previous buffer" })
@@ -157,4 +156,25 @@ set("n", "<leader>td", function()
   )
 end, {
   desc = "Toggle diagnostics",
+})
+
+-- File explorer
+set("n", "<leader>ef", "<cmd>NvimTreeFocus<cr>", {
+  desc = "Focus explorer",
+})
+
+set("n", "<leader>et", "<cmd>NvimTreeToggle<cr>", {
+  desc = "Toggle explorer",
+})
+
+set("n", "<leader>ee", "<cmd>NvimTreeFindFile<cr>", {
+  desc = "Reveal current file",
+})
+
+set("n", "<leader>er", "<cmd>NvimTreeRefresh<cr>", {
+  desc = "Refresh explorer",
+})
+
+set("n", "<leader>ec", "<cmd>NvimTreeCollapse<cr>", {
+  desc = "Collapse explorer",
 })
