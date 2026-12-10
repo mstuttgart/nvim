@@ -1,8 +1,3 @@
-local cli_path =
-  vim.fn.expand("~/.local/opt/tree-sitter/bin")
-
-vim.env.PATH = cli_path .. ":" .. vim.env.PATH
-
 local ts = require("nvim-treesitter")
 
 ts.setup({

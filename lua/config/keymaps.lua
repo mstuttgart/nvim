@@ -27,12 +27,6 @@ set("n", "<leader>pa", "<cmd>MasonInstallAll<cr>", {
   desc = "Install all development tools",
 })
 
-set("n", "<leader>pp", function()
-  vim.pack.update()
-end, {
-  desc = "Update plugins",
-})
-
 set(
   "n",
   "<leader>pm",
@@ -79,7 +73,7 @@ set(
   "n",
   "<leader>pn",
   "<cmd>messages<cr>",
-  { desc = "Notification history" }
+  { desc = "Neovim messages" }
 )
 
 set("n", "<leader>pp", "<cmd>PackUpdate<cr>", {
@@ -177,42 +171,4 @@ set("n", "<leader>er", "<cmd>NvimTreeRefresh<cr>", {
 
 set("n", "<leader>ec", "<cmd>NvimTreeCollapse<cr>", {
   desc = "Collapse explorer",
-})
-
--- Git: Neogit
-set("n", "<leader>gg", "<cmd>Neogit<cr>", {
-  desc = "Open Neogit",
-})
-
-set("n", "<leader>gc", "<cmd>Neogit commit<cr>", {
-  desc = "Git commit",
-})
-
-set("n", "<leader>gp", "<cmd>Neogit push<cr>", {
-  desc = "Git push",
-})
-
-set("n", "<leader>gl", "<cmd>Neogit pull<cr>", {
-  desc = "Git pull",
-})
-
--- Git: Diffview
-set("n", "<leader>gdo", "<cmd>DiffviewOpen<cr>", {
-  desc = "Open diff",
-})
-
-set("n", "<leader>gdc", "<cmd>DiffviewClose<cr>", {
-  desc = "Close diff",
-})
-
-set("n", "<leader>gds", "<cmd>DiffviewOpen --cached<cr>", {
-  desc = "Diff staged changes",
-})
-
-set("n", "<leader>gdf", "<cmd>DiffviewFileHistory %<cr>", {
-  desc = "Current file history",
-})
-
-set("n", "<leader>gdh", "<cmd>DiffviewFileHistory<cr>", {
-  desc = "Repository history",
 })

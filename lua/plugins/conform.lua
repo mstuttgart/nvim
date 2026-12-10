@@ -16,6 +16,7 @@ conform.setup({
     json = { "prettier" },
     jsonc = { "prettier" },
     markdown = { "prettier" },
+    xml = {},
   },
   default_format_opts = {
     lsp_format = "fallback",

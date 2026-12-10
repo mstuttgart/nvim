@@ -17,6 +17,11 @@ local packages = {
   -- C / C++
   "clangd",
   "clang-format",
+  "cppcheck",
+
+  -- Bash
+  "bash-language-server",
+  "shellcheck",
 
   -- HTML / CSS
   "html-lsp",

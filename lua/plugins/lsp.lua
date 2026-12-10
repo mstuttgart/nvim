@@ -119,6 +119,7 @@ vim.lsp.config("lua_ls", {
 -- Enable language servers
 vim.lsp.enable({
   "clangd",
+  "bashls",
   "html",
   "cssls",
   "rust_analyzer",

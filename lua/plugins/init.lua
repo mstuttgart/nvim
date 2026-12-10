@@ -1,5 +1,4 @@
 -- lua/plugins/init.lua
-require('vim._core.ui2').enable()
 
 -- ============================================================
 -- Plugin specifications
@@ -55,14 +54,11 @@ local plugins = {
     src = "https://github.com/saghen/blink.cmp",
     version = vim.version.range("^1"),
   },
-  { src = "https://github.com/L3MON4D3/LuaSnip" },
 
   -- --------------------------------------------------------
   -- Git
   -- --------------------------------------------------------
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
-  { src = "https://github.com/NeogitOrg/neogit" },
-  { src = "https://github.com/sindrets/diffview.nvim" },
 
 }
 
@@ -90,8 +86,6 @@ require("plugins.lint")
 
 -- Git
 require("plugins.git")
-require("plugins.diffview")
-require("plugins.neogit")
 
 -- Keymap interface
 require("plugins.which-key")
