@@ -32,104 +32,43 @@
 
 ## About
 
-Wekcome to my [Neovim](https://neovim.io/) configuration. A minimal, modular Neovim configuration for everyday development, built around native Neovim APIs and `vim.pack`. 
+Wekcome to my [Neovim](https://neovim.io/) configuration. 
 
-Tested with Neovim 0.12.4 on Linux.
-
-## Features
-
-- Native plugin management and LSP configuration (`vim.pack`, `vim.lsp`).
-- Everforest theme, Lualine statusline and floating notifications.
-- Telescope search, Nvim-tree file explorer and Which-key hints.
-- Treesitter highlighting and indentation where queries are available.
-- Blink.cmp completion with native snippets and Lua fuzzy matching.
-- Formatting on save, complementary linting and Git signs.
-- Build, debugging, Git workflows and sessions are handled externally or with native commands as needed.
+A modular, native-first configuration targeting Neovim 0.12.4 on Linux. Prefer built-in commands and explicit configuration over wrappers and automatic workflows.
 
 ## Requirements
 
-- Neovim 0.12.4 (tested), Git, curl, tar, unzip and standard build tools including a C compiler.
-- A recent `tree-sitter` CLI compatible with nvim-treesitter (0.27.2 detected in the tested environment).
-- Node.js/npm and Python/pip with venv support for Mason packages.
-- Rustup/Cargo for Rust development.
-- ripgrep and fd (or fdfind) for Telescope.
-- Nerd Font recommended for icons; xclip or another supported clipboard tool for system clipboard integration.
-
-On Debian/Ubuntu-based systems, common dependencies can be installed with:
+Neovim 0.12.4, Git, curl, tar, unzip, a C compiler, a compatible recent tree-sitter CLI (0.27.2 was detected previously), Node.js/npm, Python/pip with venv, ripgrep, fd or fdfind, and a Nerd Font. For Rust use rustup. For system clipboard use xclip or a suitable alternative.
 
 ```sh
 sudo apt install git curl wget unzip tar gzip build-essential ripgrep fd-find xclip python3-venv
-```
-
-Install a compatible Neovim, Node.js and Rust toolchain separately if required. If the system Tree-sitter CLI is too old, install a recent version with Cargo:
-
-```sh
-cargo install tree-sitter-cli --locked
-```
-
-Ensure the Cargo bin directory is on PATH. The configuration also prepends `~/.local/opt/tree-sitter/bin` to PATH for an optional isolated CLI installation.
-
-## Installation
-
-Review the configuration before installing. Back up an existing configuration first:
-
-```sh
-mv ~/.config/nvim ~/.config/nvim-backup
-```
-
-Run the backup command only if the source exists and the destination does not. Do not delete Neovim data, state or cache directories indiscriminately.
-
-```sh
-git clone https://github.com/mstuttgart/nvim ~/.config/nvim
-nvim
-```
-
-After plugins are loaded, run these commands inside Neovim:
-
-```vim
-:MasonInstallAll
-:TSInstallAll
-```
-
-Wait for installations to finish, then check `:Mason`, `:TSStatus` and `:checkhealth`. Restart Neovim if necessary. External tools and parsers are not automatically installed just by cloning the repository.
-
-For Rust, install the components for your active Rustup toolchain:
-
-```sh
 rustup component add rust-analyzer rustfmt clippy
 ```
 
-Optional complementary linters (`cppcheck`, `htmlhint`, `luacheck`, `shellcheck`) must be installed separately and available on PATH. The lint module skips unavailable executables.
+Install Neovim, Node.js and tree-sitter separately if your distribution versions are too old. Ensure their executables are on PATH.
 
-## Language support
+## Installation
 
-| Language | LSP | Formatter | Additional lint |
-|---|---|---|---|
-| C / C++ | clangd | clang-format | cppcheck |
-| HTML | html | Prettier | HTMLHint |
-| CSS | cssls | Prettier | LSP diagnostics |
-| Rust | rust-analyzer | rustfmt | Clippy via LSP |
-| Python | Basedpyright, Ruff | Ruff | Ruff |
-| XML | LemMinX | LSP fallback (manual) | LSP diagnostics |
-| TOML | Taplo | Taplo | LSP diagnostics |
-| YAML | yamlls | Prettier | yamllint |
-| Lua | lua_ls | StyLua | Luacheck |
-| Bash | — | — | ShellCheck |
-| JSON / JSONC / Markdown | — | Prettier | — |
+Clone into an unused configuration directory, or copy this configuration into an existing repository after backing it up.
 
-The table describes configured support, not a guarantee that every external executable is installed. XML is not mapped for format-on-save. Lua LS settings are currently oriented toward Neovim configuration development.
+```sh
+git clone -b nvim-0.12 https://github.com/mstuttgart/nvim ~/.config/nvim
+nvim
+```
 
-## Plugins (15)
+The remote branch must contain this revision. On first launch, vim.pack installs the locked plugins. Run `:MasonInstallAll` and `:TSInstallAll` and wait for installation to finish. Restart and run `:checkhealth`.
 
-- [blink.cmp](https://github.com/saghen/blink.cmp)
+## Plugins (12)
+
 - [conform.nvim](https://github.com/stevearc/conform.nvim)
 - [everforest-nvim](https://github.com/neanias/everforest-nvim)
 - [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)
 - [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
 - [mason.nvim](https://github.com/mason-org/mason.nvim)
-- [nvim-lint](https://github.com/mfussenegger/nvim-lint)
+- [mini.indentscope](https://github.com/nvim-mini/mini.indentscope)
+- [neogen](https://github.com/danymat/neogen)
+- [nvim-autopairs](https://github.com/windwp/nvim-autopairs)
 - [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)
-- [nvim-notify](https://github.com/rcarriga/nvim-notify)
 - [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua)
 - [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
 - [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)
@@ -137,83 +76,65 @@ The table describes configured support, not a guarantee that every external exec
 - [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
 - [which-key.nvim](https://github.com/folke/which-key.nvim)
 
+## Language support
+
+| Language | LSP | Manual formatter |
+|---|---|---|
+| C / C++ | clangd (clang-tidy) | clang-format |
+| Bash | bashls (ShellCheck) | LSP fallback if supported |
+| Rust | rust-analyzer (Clippy) | rustfmt |
+| Python | Basedpyright + Ruff | Ruff |
+| HTML / CSS | html / cssls | Prettier |
+| XML | LemMinX | LSP fallback if supported |
+| TOML | Taplo | Taplo |
+| YAML | yamlls | Prettier |
+| Lua | lua_ls | StyLua |
+| JSON / JSONC / Markdown | No configured LSP | Prettier |
+
+Mason installs the external tools listed in `lua/plugins/mason.lua`. Rust tools are managed by rustup. Diagnostics come from LSP; no independent lint plugin. Lua LS settings target Neovim Lua. Formatting is manual only, with LSP fallback.
+
+## Native completion
+
+LSP completion is enabled on attachment, with automatic triggering on server trigger characters. Use `Ctrl-x Ctrl-o` for manual omnifunc completion, `Ctrl-n` / `Ctrl-p` for word completion or popup navigation, `Ctrl-x Ctrl-f` for paths, `Ctrl-y` to accept and `Ctrl-e` to cancel. Native LSP snippets are supported; use `vim.snippet.jump()` for placeholder navigation if needed. This is not a unified multi-source completion menu. Signature help: `Space l s`.
+
 ## Keymaps
 
-Leader and local leader: **Space**. LSP and Git mappings are buffer-local where applicable.
+Leader is Space. Native LSP: `K`, `grn`, `gra`, `grr`, `gri`, `grt`, `gO`. Diagnostics: `[d`, `]d`. Visual `P` pastes without replacing the unnamed register.
 
 | Key | Action |
 |---|---|
 | Tab / Shift-Tab | Next / previous buffer |
-| Ctrl-S | Save |
-| Space s f / s g | Find files / live grep |
-| Space s b / s s | Buffers / document symbols |
-| Space s d / s w | Diagnostics / search current word |
-| Space s p / s r | Built-in pickers / resume |
-| Space s h / s m | Help tags / manual pages |
-| Space e t / e f | Toggle / focus explorer |
-| Space e e / e r / e c | Reveal file / refresh / collapse |
-| gd / gD / gi / K | Definition / declaration / implementation / hover |
-| Space l r / l a / l s | Rename / code action / signature help |
-| Space l f / l t / l d / l i | References / type definition / line diagnostics / LSP info |
-| Space c f / c l / c i | Format / lint / formatter info |
+| Ctrl-s | Save and return to normal mode |
+| Visual < / > | Indent and keep selection |
+| gd / gD | Definition / declaration |
+| Space l s / l d | Signature / diagnostic float |
 | Space d l / d q | Location list / quickfix diagnostics |
-| Space t f / t d | Toggle autoformat / diagnostics |
-| ]h / [h | Next / previous Git hunk |
-| Space g h s / g h r | Stage / reset hunk |
-| Space g h p / g h i / g h d | Preview / inline preview / diff |
-| Space g b s / g b r / g b l | Stage buffer / reset buffer / blame |
-| Space g t b / g t d / g t w | Toggle blame / deleted lines / word diff |
-| Space n n / n l / n d | Notification history / list / dismiss |
-| Space p a / p m / p l | Install tools / Mason / Mason log |
-| Space p i / p s / p u | Install parsers / parser status / update parsers |
-| Space p p / p v | Update plugins / plugin status |
-| Space p h / p n | Health check / Neovim messages |
-| Space ? | Buffer-local keymaps |
+| Space t d | Toggle diagnostics |
+| Space c f | Manual formatting |
+| Space c d | Generate documentation |
+| Space e t / e e | Toggle explorer / reveal file |
+| [h / ]h | Previous / next Git hunk |
+| Space g h p / g h d | Preview hunk / diff |
+| Space g t b | Toggle blame |
+| Space s p / s b / s s / s d | Pickers / buffers / symbols / diagnostics |
+| Space s f / s w / s g / s r | Files / word / grep / resume |
+| Space s h / s m | Help / manuals |
 
 ## Maintenance
 
-- `:PackStatus`, `:PackList`, `:PackUpdate`: inspect and update plugins.
-- `:MasonInstallAll`, `:Mason`, `:MasonLog`: manage configured development tools.
-- `:TSInstallAll`, `:TSStatus`, `:TSUpdate`: manage parsers.
-- `:ConformInfo`: inspect formatter availability.
-- `:FormatDisable` / `:FormatDisable!`: disable automatic formatting globally / for the current buffer.
-- `:FormatEnable`: re-enable automatic formatting globally and for the current buffer.
-- `:checkhealth`, `:checkhealth vim.lsp`: diagnose the environment.
-
-Keep `nvim-pack-lock.json` under version control. Review changes after plugin updates.
+- `:lua vim.pack.update()` — update plugins; review and commit the lockfile.
+- `:lua vim.print(vim.pack.get())` — inspect managed plugins.
+- `:Mason`, `:MasonLog`, `:MasonInstallAll` — tools.
+- `:TSInstallAll`, `:TSUpdate`, `:TSStatus` — parsers (if provided by installed revision).
+- `:LspInfo`, `:ConformInfo`, `:checkhealth`, `:messages` — troubleshooting.
+- `:WhichKey`, `:verbose map`, `:verbose set` — discover mappings and options.
 
 ## Structure
 
-```text
-nvim/
-├── init.lua
-├── nvim-pack-lock.json
-├── stylua.toml
-└── lua/
-    ├── config/
-    │   ├── init.lua
-    │   ├── options.lua
-    │   ├── keymaps.lua
-    │   └── autocmds.lua
-    └── plugins/
-        ├── init.lua
-        ├── colorscheme.lua
-        ├── completion.lua
-        ├── conform.lua
-        ├── git.lua
-        ├── lint.lua
-        ├── lsp.lua
-        ├── lualine.lua
-        ├── mason.lua
-        ├── notify.lua
-        ├── nvim-tree.lua
-        ├── telescope.lua
-        ├── treesitter.lua
-        └── which-key.lua
-```
+`init.lua` sets leaders and disables unused providers and Netrw. `lua/config/` contains options, keymaps and yank highlighting. `lua/plugins/init.lua` declares and loads plugins explicitly; each remaining plugin module configures its own responsibility. `nvim-pack-lock.json` pins plugin revisions. `stylua.toml` defines Lua formatting.
+
+Build, debugging and Git operations are primarily handled in the terminal. Swap files remain disabled; persistent undo is not crash recovery. Native notifications replace floating notification history.
 
 ## License
 
-[Apache License 2.0](LICENSE).
-
-Copyright (C) 2023-2024 by Michell Stuttgart.
+Apache-2.0. See [LICENSE](LICENSE).

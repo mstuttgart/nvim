@@ -1,120 +1,44 @@
--- lua/plugins/init.lua
-
--- ============================================================
--- Plugin specifications
--- ============================================================
 local plugins = {
-  -- --------------------------------------------------------
   -- Appearance
-  -- --------------------------------------------------------
-  { src = "https://github.com/neanias/everforest-nvim" },
-  {
-    src = "https://github.com/rcarriga/nvim-notify",
-    name = "nvim-notify",
-  },
-  { src = "https://github.com/nvim-lualine/lualine.nvim" },
+  "https://github.com/neanias/everforest-nvim",
+  "https://github.com/nvim-lualine/lualine.nvim",
 
-  -- --------------------------------------------------------
   -- Dependencies
-  -- --------------------------------------------------------
-  { src = "https://github.com/nvim-lua/plenary.nvim" },
-  { src = "https://github.com/nvim-tree/nvim-web-devicons" },
+  "https://github.com/nvim-lua/plenary.nvim",
+  "https://github.com/nvim-tree/nvim-web-devicons",
 
-  -- --------------------------------------------------------
   -- Navigation
-  -- --------------------------------------------------------
-  { src = "https://github.com/nvim-telescope/telescope.nvim" },
-  { src = "https://github.com/folke/which-key.nvim", name = "which-key.nvim" },
-  { src = "https://github.com/nvim-tree/nvim-tree.lua" },
+  "https://github.com/nvim-telescope/telescope.nvim",
+  "https://github.com/folke/which-key.nvim",
+  "https://github.com/nvim-tree/nvim-tree.lua",
 
-  -- --------------------------------------------------------
-  -- Syntax
-  -- --------------------------------------------------------
-  { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
+  -- Development
+  "https://github.com/nvim-treesitter/nvim-treesitter",
+  "https://github.com/neovim/nvim-lspconfig",
+  "https://github.com/mason-org/mason.nvim",
+  "https://github.com/stevearc/conform.nvim",
+  "https://github.com/windwp/nvim-autopairs",
+  "https://github.com/nvim-mini/mini.indentscope",
 
-  -- --------------------------------------------------------
-  -- LSP
-  -- --------------------------------------------------------
-  -- LSP
-  { src = "https://github.com/neovim/nvim-lspconfig" },
+  -- Documentation
+  "https://github.com/danymat/neogen",
 
-  -- Mason
-  { src = "https://github.com/mason-org/mason.nvim" },
-
-  -- Formatting
-  { src = "https://github.com/stevearc/conform.nvim" },
-
-  -- Linting
-  { src = "https://github.com/mfussenegger/nvim-lint" },
-
-  -- --------------------------------------------------------
-  -- Completion
-  -- --------------------------------------------------------
-  {
-    src = "https://github.com/saghen/blink.cmp",
-    version = vim.version.range("^1"),
-  },
-
-  -- --------------------------------------------------------
   -- Git
-  -- --------------------------------------------------------
-  { src = "https://github.com/lewis6991/gitsigns.nvim" },
-
+  "https://github.com/lewis6991/gitsigns.nvim",
 }
 
--- ============================================================
--- Install and load plugins
--- ============================================================
 vim.pack.add(plugins, { load = true })
 
--- Appearance
 require("plugins.colorscheme")
-require("plugins.notify")
 require("plugins.lualine")
-
--- Editor
 require("plugins.telescope")
 require("plugins.nvim-tree")
 require("plugins.treesitter")
-
--- Development
 require("plugins.mason")
-require("plugins.completion")
 require("plugins.lsp")
 require("plugins.conform")
-require("plugins.lint")
-
--- Git
-require("plugins.git")
-
--- Keymap interface
+require("plugins.mini-indentscope")
+require("plugins.nvim-autopairs")
+require("plugins.neogen")
+require("plugins.gitsigns")
 require("plugins.which-key")
-
--- ============================================================
--- Installation and loading of plugins
--- ============================================================
-
--- Plugin status command
-vim.api.nvim_create_user_command("PackStatus", function()
-  for _, plugin in ipairs(vim.pack.get()) do
-    local status = plugin.active and "[ACTIVE]" or "[INACTIVE]"
-
-    print(status .. " " .. plugin.spec.name)
-  end
-end, {
-  desc = "List managed plugins",
-})
-
--- Plugin update command
-vim.api.nvim_create_user_command("PackUpdate", function()
-  vim.pack.update()
-end, {
-  desc = "Update managed plugins",
-})
-
--- Plugin list command
-vim.api.nvim_create_user_command("PackList", function()
-  vim.print(vim.pack.get())
-end, {
-  desc = "List managed plugins",
-})

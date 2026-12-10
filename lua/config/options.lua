@@ -1,9 +1,11 @@
-
 local opt = vim.opt
 
--- Line numbers
+-- Appearance
 opt.number = true
-opt.relativenumber = false
+opt.wrap = false
+opt.cursorline = true
+opt.showmode = false
+opt.signcolumn = "yes"
 
 -- Indentation
 opt.tabstop = 2
@@ -14,13 +16,6 @@ opt.expandtab = true
 opt.ignorecase = true
 opt.smartcase = true
 
--- Appearance
-opt.wrap = false
-opt.cursorline = true
-opt.termguicolors = true
-opt.showmode = false
-opt.signcolumn = "yes"
-
 -- Clipboard
 opt.clipboard = "unnamedplus"
 
@@ -29,11 +24,11 @@ opt.splitright = true
 opt.splitbelow = true
 
 -- Files
-opt.backup = false
-opt.writebackup = false
-opt.swapfile = false
 opt.undofile = true
-opt.autoread = true
+opt.swapfile = false
 
 -- Keymaps
 opt.timeoutlen = 500
+
+-- Completion options
+opt.completeopt = "menuone,noselect,popup"
