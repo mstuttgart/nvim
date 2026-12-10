@@ -1,33 +1,76 @@
-local plugin = {
-  "stevearc/conform.nvim",
-  opts = function(_, opts)
-    opts.formatters_by_ft = {
-      astro = { "prettier" },
-      bash = { "shfmt" },
-      css = { "prettier" },
-      html = { "prettier" },
-      j2 = { "djlint" },
-      javascript = { "prettier" },
-      json = { "prettier" },
-      lua = { "stylua" },
-      markdown = { "prettier" },
-      python = { "isort", "black" },
-      rust = { "rust-analyzer" },
-      toml = { "taplo" },
-      typescript = { "prettier" },
-      vue = { "prettier" },
-      xml = { "xmlformat" },
-      yaml = { "prettier" },
-    }
+-- Conform plugin configuration
+local conform = require("conform")
 
-    opts.formatters.xmlformat = {
-      prepend_args = { "--blanks", "--indent", "4", "--selfclose" },
-    }
+conform.setup({
+  formatters_by_ft = {
+    c = { "clang_format" },
+    cpp = { "clang_format" },
+    html = { "prettier" },
+    css = { "prettier" },
+    rust = { "rustfmt" },
+    python = { "ruff_format" },
+    toml = { "taplo" },
+    yaml = { "prettier" },
+    lua = { "stylua" },
+    -- Complementares
+    json = { "prettier" },
+    jsonc = { "prettier" },
+    markdown = { "prettier" },
+  },
+  default_format_opts = {
+    lsp_format = "fallback",
+  },
+  format_on_save = function(bufnr)
+    if vim.g.disable_autoformat
+      or vim.b[bufnr].disable_autoformat then
+      return
+    end
 
-    opts.formatters.black = {
-      prepend_args = { "--line-length", "120" },
+    if vim.bo[bufnr].buftype ~= "" then
+      return
+    end
+
+    local ft = vim.bo[bufnr].filetype
+
+    if conform.formatters_by_ft[ft] == nil then
+      return
+    end
+
+    return {
+      timeout_ms = 2000,
+      lsp_format = "fallback",
     }
   end,
-}
+  notify_on_error = true,
+  notify_no_formatters = true,
+})
 
-return plugin
+vim.keymap.set({ "n", "v" }, "<leader>cf", function()
+  conform.format({
+    async = true,
+    lsp_format = "fallback",
+  })
+end, {
+  desc = "Format code",
+})
+
+vim.api.nvim_create_user_command(
+  "FormatDisable",
+  function(args)
+    if args.bang then
+      vim.b.disable_autoformat = true
+    else
+      vim.g.disable_autoformat = true
+    end
+  end,
+  { bang = true }
+)
+
+vim.api.nvim_create_user_command(
+  "FormatEnable",
+  function()
+    vim.b.disable_autoformat = false
+    vim.g.disable_autoformat = false
+  end,
+  {}
+)

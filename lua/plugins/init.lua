@@ -1,82 +1,114 @@
--- general plugins
+-- lua/plugins/init.lua
+require('vim._core.ui2').enable()
+
+-- ============================================================
+-- Plugin specifications
+-- ============================================================
 local plugins = {
-
-  -- better scape shortcuts
+  -- --------------------------------------------------------
+  -- Appearance
+  -- --------------------------------------------------------
+  { src = "https://github.com/neanias/everforest-nvim" },
   {
-    "max397574/better-escape.nvim",
-    event = "InsertEnter",
-    config = function()
-      require("better_escape").setup()
-    end,
+    src = "https://github.com/rcarriga/nvim-notify",
+    name = "nvim-notify",
   },
 
-  -- smooth scroll
-  {
-    "karb94/neoscroll.nvim",
-    event = "InsertEnter",
-    config = function()
-      require("neoscroll").setup({})
-    end,
-  },
+  -- --------------------------------------------------------
+  -- Dependencies
+  -- --------------------------------------------------------
+  { src = "https://github.com/nvim-lua/plenary.nvim" },
+  { src = "https://github.com/nvim-tree/nvim-web-devicons" },
 
-  -- odoo snippets
-  {
-    "L3MON4D3/LuaSnip",
-    dependencies = {
-      "mstuttgart/odoo-snippets",
-    },
-    config = function()
-      require("luasnip.loaders.from_vscode").lazy_load()
-    end,
-  },
+  -- --------------------------------------------------------
+  -- Navigation
+  -- --------------------------------------------------------
+  { src = "https://github.com/nvim-telescope/telescope.nvim" },
+  { src = "https://github.com/folke/which-key.nvim", name = "which-key.nvim" },
+  { src = "https://github.com/nvim-tree/nvim-tree.lua" },
 
-  -- configure notify
-  {
-    "rcarriga/nvim-notify",
-    opts = {
-      timeout = 5000,
-      -- background_colour = "#000000",
-      render = "wrapped-compact",
-    },
-  },
+  -- --------------------------------------------------------
+  -- Syntax
+  -- --------------------------------------------------------
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
 
-  -- csv colorizer
-  {
-    "cameron-wags/rainbow_csv.nvim",
-    lazy = true,
-    config = true,
-    ft = {
-      "csv",
-      "tsv",
-      "csv_semicolon",
-      "csv_whitespace",
-      "csv_pipe",
-      "rfc_csv",
-      "rfc_semicolon",
-    },
-    cmd = {
-      "RainbowDelim",
-      "RainbowDelimSimple",
-      "RainbowDelimQuoted",
-      "RainbowMultiDelim",
-    },
-  },
+  -- --------------------------------------------------------
+  -- LSP
+  -- --------------------------------------------------------
+  -- LSP
+  { src = "https://github.com/neovim/nvim-lspconfig" },
 
-  -- disable trouble
-  { "catppuccin/nvim", enabled = false },
-  { "folke/tokyonight.nvim", enabled = false },
-  { "folke/flash.nvim", enabled = false },
-  { "nvim-neotest/neotest", enabled = false },
-  { "mfussenegger/nvim-dap", enabled = false },
-  { "folke/edgy.nvim", enabled = false },
-  { "stevearc/overseer.nvim", enabled = false },
-  { "ThePrimeagen/refactoring.nvim", enabled = false },
-  { "echasnovski/mini.move", enabled = false },
-  { "rafamadriz/friendly-snippets", enabled = false },
-  { "folke/todo-comments.nvim", enabled = false },
-  { "rcarriga/nvim-dap-ui", enabled = false },
-  { "folke/todo-comments.nvim", enabled = false },
-  { "lukas-reineke/indent-blankline.nvim", enabled = false },
+  -- Mason
+  { src = "https://github.com/mason-org/mason.nvim" },
+
+  -- Formatting
+  { src = "https://github.com/stevearc/conform.nvim" },
+
+  -- Linting
+  { src = "https://github.com/mfussenegger/nvim-lint" },
+
+  -- --------------------------------------------------------
+  -- Completion
+  -- --------------------------------------------------------
+  {
+    src = "https://github.com/saghen/blink.cmp",
+    version = vim.version.range("^1"),
+  },
+  { src = "https://github.com/L3MON4D3/LuaSnip" },
+
+  -- --------------------------------------------------------
+  -- Git
+  -- --------------------------------------------------------
+  { src = "https://github.com/lewis6991/gitsigns.nvim" },
 }
 
-return plugins
+-- ============================================================
+-- Install and load plugins
+-- ============================================================
+vim.pack.add(plugins, { load = true })
+
+-- Appearance
+require("plugins.colorscheme")
+require("plugins.notify")
+
+-- Editor
+require("plugins.telescope")
+require("plugins.treesitter")
+
+-- Development
+require("plugins.mason")
+require("plugins.completion")
+require("plugins.lsp")
+require("plugins.conform")
+require("plugins.lint")
+
+-- Git
+require("plugins.git")
+
+-- Keymap interface
+require("plugins.which-key")
+
+-- Plugin status command
+vim.api.nvim_create_user_command("PackStatus", function()
+  for _, plugin in ipairs(vim.pack.get()) do
+    local status = plugin.active and "[ACTIVE]" or "[INACTIVE]"
+
+    print(status .. " " .. plugin.spec.name)
+  end
+end, {
+  desc = "List managed plugins",
+})
+
+-- Plugin update command
+vim.api.nvim_create_user_command("PackUpdate", function()
+  vim.pack.update()
+end, {
+  desc = "Update managed plugins",
+})
+
+-- Plugin list command
+vim.api.nvim_create_user_command("PackList", function()
+  vim.print(vim.pack.get())
+end, {
+  desc = "List managed plugins",
+})

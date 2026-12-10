@@ -4,46 +4,157 @@
 local set = vim.keymap.set
 local opts = { noremap = true, silent = true }
 
---Remap space as leader key
-vim.g.mapleader = " "
 
--- search word under cursos
-set({ "n", "x" }, "<leader>cw", "*N", { desc = "Search word under cursor" })
-
--- Select all
-set("n", "<C-a>", "gg<S-v>G")
-
--- Save file and quit
-set("n", "<Leader>w", ":update<Return>", opts)
-set("n", "<Leader>q", ":quit<Return>", opts)
-set("n", "<Leader>Q", ":qa<Return>", opts)
+-- Tab/Shift-Tab: Like browser tabs, feels natural
+set("n", "<Tab>", ":bnext<CR>", { desc = "Next buffer" })
+set("n", "<S-Tab>", ":bprevious<CR>", { desc = "Previous buffer" })
 
 -- insert single and double quotes sorround selection
 set({ "v" }, '"', 'di""<esc>P', { desc = "Insert double quotes surround word" })
 set({ "v" }, "'", "di''<esc>P", { desc = "Insert single quotes surround word" })
 
--- insert delimiters surround selection
-set({ "v" }, "(", "di()<esc>P", { desc = "Insert () surround word [dsds]" })
-set({ "v" }, "[", "di[]<esc>P", { desc = "Insert [] surround word" })
-set({ "v" }, "{", "di{}<esc>P", { desc = "Insert {} surround word" })
+-- Better indenting (stay in visual mode)
+set("v", "<", "<gv")
+set("v", ">", ">gv")
 
--- Don't copy the replaced text after pasting in visual mode
--- https://vim.fandom.com/wiki/Replace_a_word_with_yanked_text#Alternative_mapping_for_paste
-set({ "v", "x" }, "p", 'p:let @+=@0<CR>:let @"=@0<CR>', { desc = "Dont copy replaced text" })
+-- Better paste (doesn't replace clipboard with deleted text)
+set("v", "p", '"_dP', opts)
 
--- toogle background dark/light
-local toogle_background = function()
-  if vim.o.background == "light" then
-    vim.o.background = "dark"
-  else
-    vim.o.background = "light"
-  end
-end
+-- Save file (works in all modes)
+set({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 
-set("n", "<leader>ub", toogle_background, { desc = "Toogle Backgrounf Color" })
+-- Package management keymaps
+set("n", "<leader>pa", "<cmd>MasonInstallAll<cr>", {
+  desc = "Install all development tools",
+})
 
--- navegate in insert <ctrl> hjkl keys
-set("i", "<C-h>", "<Left>", { desc = "Move left" })
-set("i", "<C-j>", "<Down>", { desc = "Move down" })
-set("i", "<C-k>", "<Up>", { desc = "Move up" })
-set("i", "<C-l>", "<Right>", { desc = "Move right" })
+set("n", "<leader>pp", function()
+  vim.pack.update()
+end, {
+  desc = "Update plugins",
+})
+
+set(
+  "n",
+  "<leader>pm",
+  "<cmd>Mason<cr>",
+  { desc = "Mason" }
+)
+
+set(
+  "n",
+  "<leader>pl",
+  "<cmd>MasonLog<cr>",
+  { desc = "Mason log" }
+)
+
+set(
+  "n",
+  "<leader>ps",
+  "<cmd>TSStatus<cr>",
+  { desc = "Treesitter status" }
+)
+
+set(
+  "n",
+  "<leader>pi",
+  "<cmd>TSInstallAll<cr>",
+  { desc = "Install parsers" }
+)
+
+set(
+  "n",
+  "<leader>pu",
+  "<cmd>TSUpdate<cr>",
+  { desc = "Update parsers" }
+)
+
+set(
+  "n",
+  "<leader>ph",
+  "<cmd>checkhealth<cr>",
+  { desc = "Check health" }
+)
+
+set(
+  "n",
+  "<leader>pn",
+  "<cmd>messages<cr>",
+  { desc = "Notification history" }
+)
+
+set("n", "<leader>pp", "<cmd>PackUpdate<cr>", {
+  desc = "Update plugins",
+})
+
+set("n", "<leader>pv", "<cmd>PackStatus<cr>", {
+  desc = "Plugin status",
+})
+
+-- Notifications
+set(
+  "n",
+  "<leader>nn",
+  "<cmd>Telescope notify<cr>",
+  { desc = "Notification history" }
+)
+
+set(
+  "n",
+  "<leader>nl",
+  "<cmd>Notifications<cr>",
+  { desc = "List notifications" }
+)
+
+set("n", "<leader>nd", function()
+  require("notify").dismiss({
+    silent = true,
+    pending = true,
+  })
+end, { desc = "Dismiss notifications" })
+
+-- Code
+set(
+  "n",
+  "<leader>ci",
+  "<cmd>ConformInfo<cr>",
+  { desc = "Formatter information" }
+)
+
+-- Diagnostics
+set(
+  "n",
+  "<leader>dl",
+  vim.diagnostic.setloclist,
+  { desc = "Buffer diagnostics" }
+)
+
+set(
+  "n",
+  "<leader>dq",
+  vim.diagnostic.setqflist,
+  { desc = "Quickfix diagnostics" }
+)
+
+-- Toggle
+set("n", "<leader>tf", function()
+  vim.g.disable_autoformat =
+    not vim.g.disable_autoformat
+
+  vim.notify(
+    "Autoformat: " ..
+      (vim.g.disable_autoformat and "OFF" or "ON"),
+    vim.log.levels.INFO,
+    { title = "Conform" }
+  )
+end, {
+  desc = "Toggle autoformat",
+})
+
+set("n", "<leader>td", function()
+  vim.diagnostic.enable(
+    not vim.diagnostic.is_enabled()
+  )
+end, {
+  desc = "Toggle diagnostics",
+})

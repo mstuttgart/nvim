@@ -11,4 +11,4 @@ local plugin = {
   },
 }
 
-return plugin
+return {}

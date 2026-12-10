@@ -1,6 +1,5 @@
 -- [[ Setting options ]]
 -- See `:help vim.o`
-
 local opt = vim.o
 
 -- line numbers
@@ -40,8 +39,18 @@ opt.clipboard = "unnamedplus" -- use system clipboard as default register
 opt.splitright = true -- split vertical window to the right
 opt.splitbelow = true -- split horizontal window to the bottom
 
--- turn off swapfile
-opt.swapfile = false
+-- turn off backup and swap files
+opt.backup = false -- Don't create backup files
+opt.writebackup = false -- Don't create backup before writing
+opt.swapfile = false -- Don't create swap files
+opt.undofile = true -- Persistent undo
 
 -- enable autoread (to update buffer from file changes)
 opt.autoread = true
+
+-- key mapping timeout (using which-key.nvim)
+vim.opt.timeout = true
+vim.opt.timeoutlen = 500
+
+-- Enable filetype detection, plugins, and indentation
+vim.cmd.filetype("plugin indent on")
