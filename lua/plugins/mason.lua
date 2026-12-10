@@ -64,7 +64,6 @@ registry:on("package:install:failed", function(pkg)
   )
 end)
 
-
 vim.api.nvim_create_user_command("MasonInstallAll", function()
   registry.refresh(function()
     vim.schedule(function()
@@ -113,4 +112,3 @@ vim.api.nvim_create_user_command("MasonInstallAll", function()
 end, {
   desc = "Install configured development tools",
 })
-

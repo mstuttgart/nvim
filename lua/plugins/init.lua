@@ -61,13 +61,14 @@ local plugins = {
   -- Git
   -- --------------------------------------------------------
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
+  { src = "https://github.com/NeogitOrg/neogit" },
+  { src = "https://github.com/sindrets/diffview.nvim" },
+
 }
 
 -- ============================================================
 -- Install and load plugins
 -- ============================================================
-vim.pack.add(plugins, { load = true })
-
 vim.pack.add(plugins, { load = true })
 
 -- Appearance
@@ -89,6 +90,8 @@ require("plugins.lint")
 
 -- Git
 require("plugins.git")
+require("plugins.diffview")
+require("plugins.neogit")
 
 -- Keymap interface
 require("plugins.which-key")
