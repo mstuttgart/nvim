@@ -21,13 +21,11 @@
 
 <p align="center">
   <a href="#about">About</a> |
-  <a href="#features">Features</a> |
   <a href="#requirements">Requirements</a> |
   <a href="#installation">Installation</a> |
-  <a href="#language-support">Languages</a> |
   <a href="#plugins">Plugins</a> |
   <a href="#keymaps">Keymaps</a> |
-  <a href="#credits">Credits</a>
+  <a href="#maintenance">Maintenance</a>
 </p>
 
 ## About
@@ -58,7 +56,7 @@ nvim
 
 The remote branch must contain this revision. On first launch, vim.pack installs the locked plugins. Run `:MasonInstallAll` and `:TSInstallAll` and wait for installation to finish. Restart and run `:checkhealth`.
 
-## Plugins (12)
+## Plugins
 
 - [conform.nvim](https://github.com/stevearc/conform.nvim)
 - [everforest-nvim](https://github.com/neanias/everforest-nvim)
@@ -76,7 +74,7 @@ The remote branch must contain this revision. On first launch, vim.pack installs
 - [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
 - [which-key.nvim](https://github.com/folke/which-key.nvim)
 
-## Language support
+### Language support
 
 | Language | LSP | Manual formatter |
 |---|---|---|
@@ -93,7 +91,7 @@ The remote branch must contain this revision. On first launch, vim.pack installs
 
 Mason installs the external tools listed in `lua/plugins/mason.lua`. Rust tools are managed by rustup. Diagnostics come from LSP; no independent lint plugin. Lua LS settings target Neovim Lua. Formatting is manual only, with LSP fallback.
 
-## Native completion
+### Native completion
 
 LSP completion is enabled on attachment, with automatic triggering on server trigger characters. Use `Ctrl-x Ctrl-o` for manual omnifunc completion, `Ctrl-n` / `Ctrl-p` for word completion or popup navigation, `Ctrl-x Ctrl-f` for paths, `Ctrl-y` to accept and `Ctrl-e` to cancel. Native LSP snippets are supported; use `vim.snippet.jump()` for placeholder navigation if needed. This is not a unified multi-source completion menu. Signature help: `Space l s`.
 
@@ -128,13 +126,3 @@ Leader is Space. Native LSP: `K`, `grn`, `gra`, `grr`, `gri`, `grt`, `gO`. Diagn
 - `:TSInstallAll`, `:TSUpdate`, `:TSStatus` — parsers (if provided by installed revision).
 - `:LspInfo`, `:ConformInfo`, `:checkhealth`, `:messages` — troubleshooting.
 - `:WhichKey`, `:verbose map`, `:verbose set` — discover mappings and options.
-
-## Structure
-
-`init.lua` sets leaders and disables unused providers and Netrw. `lua/config/` contains options, keymaps and yank highlighting. `lua/plugins/init.lua` declares and loads plugins explicitly; each remaining plugin module configures its own responsibility. `nvim-pack-lock.json` pins plugin revisions. `stylua.toml` defines Lua formatting.
-
-Build, debugging and Git operations are primarily handled in the terminal. Swap files remain disabled; persistent undo is not crash recovery. Native notifications replace floating notification history.
-
-## License
-
-Apache-2.0. See [LICENSE](LICENSE).
