@@ -6,4 +6,8 @@ require("everforest").setup({
   disable_italic_comments = false,
 })
 
-vim.cmd.colorscheme("everforest")
+require("catppuccin").setup({
+  flavour = "mocha",
+})
+
+vim.cmd.colorscheme("catppuccin")

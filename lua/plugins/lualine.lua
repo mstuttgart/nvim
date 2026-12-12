@@ -23,7 +23,7 @@ end
 
 require("lualine").setup({
   options = {
-    theme = "everforest",
+    theme = "catppuccin",
     globalstatus = true,
     component_separators = {
       left = "│",
@@ -53,6 +53,5 @@ require("lualine").setup({
   extensions = {
     "nvim-tree",
     "quickfix",
-    "mason",
   },
 })

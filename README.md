@@ -36,14 +36,13 @@ A modular, native-first configuration targeting Neovim 0.12.4 on Linux. Prefer b
 
 ## Requirements
 
-Neovim 0.12.4, Git, curl, tar, unzip, a C compiler, a compatible recent tree-sitter CLI (0.27.2 was detected previously), Node.js/npm, Python/pip with venv, ripgrep, fd or fdfind, and a Nerd Font. For Rust use rustup. For system clipboard use xclip or a suitable alternative.
-
-```sh
-sudo apt install git curl wget unzip tar gzip build-essential ripgrep fd-find xclip python3-venv
-rustup component add rust-analyzer rustfmt clippy
-```
-
-Install Neovim, Node.js and tree-sitter separately if your distribution versions are too old. Ensure their executables are on PATH.
+- Neovim 0.12.4
+- Git
+- curl
+- tar
+- unzip
+- C compiler
+- Compatible recent tree-sitter CLI (0.27.2 was detected previously), Node.js/npm, Python/pip with venv, ripgrep, fd or fdfind, and a Nerd Font. For Rust use rustup. For system clipboard use xclip or a suitable alternative.
 
 ## Installation
 
@@ -62,7 +61,6 @@ The remote branch must contain this revision. On first launch, vim.pack installs
 - [everforest-nvim](https://github.com/neanias/everforest-nvim)
 - [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)
 - [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
-- [mason.nvim](https://github.com/mason-org/mason.nvim)
 - [mini.indentscope](https://github.com/nvim-mini/mini.indentscope)
 - [neogen](https://github.com/danymat/neogen)
 - [nvim-autopairs](https://github.com/windwp/nvim-autopairs)
@@ -82,8 +80,7 @@ The remote branch must contain this revision. On first launch, vim.pack installs
 | Bash | bashls (ShellCheck) | LSP fallback if supported |
 | Rust | rust-analyzer (Clippy) | rustfmt |
 | Python | Basedpyright + Ruff | Ruff |
-| HTML / CSS | html / cssls | Prettier |
-| XML | LemMinX | LSP fallback if supported |
+| HTML / CSS / Javascript / Typescript | html / cssls / ts-ls | Prettier |
 | TOML | Taplo | Taplo |
 | YAML | yamlls | Prettier |
 | Lua | lua_ls | StyLua |
@@ -122,7 +119,6 @@ Leader is Space. Native LSP: `K`, `grn`, `gra`, `grr`, `gri`, `grt`, `gO`. Diagn
 
 - `:lua vim.pack.update()` — update plugins; review and commit the lockfile.
 - `:lua vim.print(vim.pack.get())` — inspect managed plugins.
-- `:Mason`, `:MasonLog`, `:MasonInstallAll` — tools.
 - `:TSInstallAll`, `:TSUpdate`, `:TSStatus` — parsers (if provided by installed revision).
 - `:LspInfo`, `:ConformInfo`, `:checkhealth`, `:messages` — troubleshooting.
 - `:WhichKey`, `:verbose map`, `:verbose set` — discover mappings and options.

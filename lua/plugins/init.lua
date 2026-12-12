@@ -1,5 +1,6 @@
 local plugins = {
   -- Appearance
+  { src = "https://github.com/catppuccin/nvim", name = "catppuccin" }, 
   "https://github.com/neanias/everforest-nvim",
   "https://github.com/nvim-lualine/lualine.nvim",
 
@@ -15,7 +16,6 @@ local plugins = {
   -- Development
   "https://github.com/nvim-treesitter/nvim-treesitter",
   "https://github.com/neovim/nvim-lspconfig",
-  "https://github.com/mason-org/mason.nvim",
   "https://github.com/stevearc/conform.nvim",
   "https://github.com/windwp/nvim-autopairs",
   "https://github.com/nvim-mini/mini.indentscope",
@@ -34,7 +34,6 @@ require("plugins.lualine")
 require("plugins.telescope")
 require("plugins.nvim-tree")
 require("plugins.treesitter")
-require("plugins.mason")
 require("plugins.lsp")
 require("plugins.conform")
 require("plugins.mini-indentscope")

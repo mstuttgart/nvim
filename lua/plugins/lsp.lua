@@ -21,6 +21,7 @@ vim.lsp.config("clangd", {
 
 -- Rust
 vim.lsp.config("rust_analyzer", {
+  cmd = { "rustup", "run", "stable", "rust-analyzer" },
   settings = {
     ["rust-analyzer"] = {
       check = {
@@ -31,12 +32,11 @@ vim.lsp.config("rust_analyzer", {
 })
 
 -- Python
-vim.lsp.config("basedpyright", {
+vim.lsp.config("pyright", {
   settings = {
-    basedpyright = {
-      disableOrganizeImports = true,
+    python = {
       analysis = {
-        typeCheckingMode = "standard",
+        typeCheckingMode = "basic",
         diagnosticMode = "openFilesOnly",
       },
     },
@@ -109,13 +109,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.lsp.enable({
   "clangd",
   "bashls",
-  "html",
-  "cssls",
   "rust_analyzer",
   "basedpyright",
   "ruff",
-  "lemminx",
-  "taplo",
   "yamlls",
   "lua_ls",
+  "ts_ls",
+  "taplo",
 })
