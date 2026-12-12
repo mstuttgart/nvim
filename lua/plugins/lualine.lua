@@ -23,7 +23,7 @@ end
 
 require("lualine").setup({
   options = {
-    theme = "catppuccin",
+    theme = "auto",
     globalstatus = true,
     component_separators = {
       left = "│",

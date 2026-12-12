@@ -1,6 +1,6 @@
 local plugins = {
   -- Appearance
-  { src = "https://github.com/catppuccin/nvim", name = "catppuccin" }, 
+  { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
   "https://github.com/neanias/everforest-nvim",
   "https://github.com/nvim-lualine/lualine.nvim",
 
