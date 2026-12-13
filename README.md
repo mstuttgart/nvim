@@ -71,6 +71,8 @@ The remote branch must contain this revision. On first launch, vim.pack installs
 - [plenary.nvim](https://github.com/nvim-lua/plenary.nvim)
 - [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
 - [which-key.nvim](https://github.com/folke/which-key.nvim)
+- [bufferline.nvim](https://github.com/akinsho/bufferline.nvim)
+- [blink.nvim](https://github.com/saghen/blink.nvim)
 
 ### Language support
 
@@ -87,10 +89,6 @@ The remote branch must contain this revision. On first launch, vim.pack installs
 | JSON / JSONC / Markdown | No configured LSP | Prettier |
 
 Mason installs the external tools listed in `lua/plugins/mason.lua`. Rust tools are managed by rustup. Diagnostics come from LSP; no independent lint plugin. Lua LS settings target Neovim Lua. Formatting is manual only, with LSP fallback.
-
-### Native completion
-
-LSP completion is enabled on attachment, with automatic triggering on server trigger characters. Use `Ctrl-x Ctrl-o` for manual omnifunc completion, `Ctrl-n` / `Ctrl-p` for word completion or popup navigation, `Ctrl-x Ctrl-f` for paths, `Ctrl-y` to accept and `Ctrl-e` to cancel. Native LSP snippets are supported; use `vim.snippet.jump()` for placeholder navigation if needed. This is not a unified multi-source completion menu. Signature help: `Space l s`.
 
 ## Keymaps
 
