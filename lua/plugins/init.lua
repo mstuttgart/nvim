@@ -3,6 +3,7 @@ local plugins = {
   { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
   "https://github.com/neanias/everforest-nvim",
   "https://github.com/nvim-lualine/lualine.nvim",
+  "https://github.com/akinsho/bufferline.nvim",
 
   -- Dependencies
   "https://github.com/nvim-lua/plenary.nvim",
@@ -35,6 +36,7 @@ vim.pack.add(plugins, { load = true })
 
 require("plugins.colorscheme")
 require("plugins.lualine")
+require("plugins.bufferline")
 require("plugins.telescope")
 require("plugins.nvim-tree")
 require("plugins.treesitter")
