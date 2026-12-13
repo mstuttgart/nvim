@@ -10,6 +10,10 @@ vim.diagnostic.config({
   },
 })
 
+vim.lsp.config("*", {
+  capabilities = require("blink.cmp").get_lsp_capabilities(),
+})
+
 -- C / C++
 vim.lsp.config("clangd", {
   cmd = {
@@ -33,13 +37,65 @@ vim.lsp.config("rust_analyzer", {
 
 -- Python
 vim.lsp.config("pyright", {
-  settings = {
-    python = {
-      analysis = {
-        typeCheckingMode = "basic",
-        diagnosticMode = "openFilesOnly",
-      },
+    cmd = { "pyright-langserver", "--stdio" },
+
+    filetypes = { "python" },
+
+    root_markers = {
+        "pyrightconfig.json",
+        "pyproject.toml",
+        "setup.py",
+        "setup.cfg",
+        ".git",
     },
+
+    settings = {
+        pyright = {
+            disableOrganizeImports = true,
+        },
+
+        python = {
+            analysis = {
+                autoSearchPaths = true,
+                useLibraryCodeForTypes = true,
+                diagnosticMode = "openFilesOnly",
+            },
+        },
+    },
+})
+
+-- Ruff
+vim.lsp.config("ruff", {
+  cmd = function(dispatchers, config)
+    local executable = "ruff"
+
+    if config.root_dir then
+      local local_ruff = vim.fs.joinpath(
+        config.root_dir,
+        ".venv",
+        "bin",
+        "ruff"
+      )
+
+      if vim.fn.executable(local_ruff) == 1 then
+        executable = local_ruff
+      end
+    end
+
+    return vim.lsp.rpc.start(
+      { executable, "server" },
+      dispatchers,
+      { cwd = config.root_dir }
+    )
+  end,
+
+  filetypes = { "python" },
+
+  root_markers = {
+    "pyproject.toml",
+    "ruff.toml",
+    ".ruff.toml",
+    ".git",
   },
 })
 
@@ -81,15 +137,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     local client = vim.lsp.get_client_by_id(args.data.client_id)
 
-    -- Prefer Basedpyright hover documentation
+    -- Prefer pyright hover documentation
     if client and client.name == "ruff" then
       client.server_capabilities.hoverProvider = false
-    end
-
-    if client and client:supports_method("textDocument/completion") then
-      vim.lsp.completion.enable(true, client.id, args.buf, {
-        autotrigger = true,
-      })
     end
 
     local function map(lhs, rhs, desc)
@@ -110,7 +160,7 @@ vim.lsp.enable({
   "clangd",
   "bashls",
   "rust_analyzer",
-  "basedpyright",
+  "pyright",
   "ruff",
   "yamlls",
   "lua_ls",

@@ -11,6 +11,7 @@ local parsers = {
   "lua",
   "markdown",
   "markdown_inline",
+  "meson",
   "python",
   "query",
   "rust",

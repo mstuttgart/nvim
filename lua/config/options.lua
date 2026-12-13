@@ -30,5 +30,3 @@ opt.swapfile = false
 -- Keymaps
 opt.timeoutlen = 500
 
--- Completion options
-opt.completeopt = "menuone,noselect,popup"

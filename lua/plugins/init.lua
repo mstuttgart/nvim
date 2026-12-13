@@ -19,6 +19,10 @@ local plugins = {
   "https://github.com/stevearc/conform.nvim",
   "https://github.com/windwp/nvim-autopairs",
   "https://github.com/nvim-mini/mini.indentscope",
+  {
+    src = "https://github.com/saghen/blink.cmp",
+    version = vim.version.range("^1"),
+  },
 
   -- Documentation
   "https://github.com/danymat/neogen",
@@ -34,6 +38,7 @@ require("plugins.lualine")
 require("plugins.telescope")
 require("plugins.nvim-tree")
 require("plugins.treesitter")
+require("plugins.completion")
 require("plugins.lsp")
 require("plugins.conform")
 require("plugins.mini-indentscope")
