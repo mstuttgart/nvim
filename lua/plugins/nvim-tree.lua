@@ -5,6 +5,7 @@ require("nvim-tree").setup({
   },
   filters = {
     git_ignored = false,
+    dotfiles = false,
     custom = {
       "^\\.git$",
       "^__pycache__$",
@@ -26,14 +27,32 @@ require("nvim-tree").setup({
   },
   renderer = {
     root_folder_label = false,
-    highlight_git = "name",
+    symlink_destination = false,
+    highlight_git = false,
     indent_markers = {
       enable = true,
+      icons = {
+        corner = "└ ",
+        edge = "┆ ",
+        item = "┆ ",
+        none = "  ",
+      },
     },
     icons = {
       webdev_colors = false,
       show = {
         folder_arrow = false,
+      },
+      glyphs = {
+        git = {
+          unstaged = "~",
+          staged = "✓",
+          unmerged = "!",
+          renamed = "→",
+          untracked = "+",
+          deleted = "−",
+          ignored = "◌",
+        },
       },
     },
   },
