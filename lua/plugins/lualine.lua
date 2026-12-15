@@ -21,13 +21,13 @@ local function lsp_status()
   return " " .. table.concat(names, ", ")
 end
 
-require("lualine").setup({
+lualine.setup({
   options = {
     theme = "auto",
     globalstatus = true,
     component_separators = {
-      left = "│",
-      right = "│",
+      left = "┆",
+      right = "┆",
     },
     section_separators = {
       left = "",
