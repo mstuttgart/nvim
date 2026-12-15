@@ -25,7 +25,7 @@ opt.splitbelow = true
 
 -- Files
 opt.undofile = true
-opt.swapfile = false
+opt.swapfile = true
 
 -- Keymaps
 opt.timeoutlen = 500
