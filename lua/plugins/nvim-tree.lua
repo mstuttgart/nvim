@@ -57,3 +57,14 @@ require("nvim-tree").setup({
     },
   },
 })
+
+local set = vim.keymap.set
+
+-- File explorer
+set("n", "<leader>et", "<cmd>NvimTreeToggle<cr>", {
+  desc = "Toggle explorer",
+})
+
+set("n", "<leader>ee", "<cmd>NvimTreeFindFile<cr>", {
+  desc = "Reveal current file",
+})
