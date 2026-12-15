@@ -20,6 +20,8 @@ conform.setup({
     json = { "prettier" },
     jsonc = { "prettier" },
     markdown = { "prettier" },
+    bash = { "shfmt" },
+    sh = { "shfmt" },
   },
   formatters = {
     ruff_format = {
