@@ -37,31 +37,19 @@ vim.lsp.config("rust_analyzer", {
 
 -- Python
 vim.lsp.config("pyright", {
-    cmd = { "pyright-langserver", "--stdio" },
-
-    filetypes = { "python" },
-
-    root_markers = {
-        "pyrightconfig.json",
-        "pyproject.toml",
-        "setup.py",
-        "setup.cfg",
-        ".git",
+  settings = {
+    pyright = {
+      disableOrganizeImports = true,
     },
 
-    settings = {
-        pyright = {
-            disableOrganizeImports = true,
-        },
-
-        python = {
-            analysis = {
-                autoSearchPaths = true,
-                useLibraryCodeForTypes = true,
-                diagnosticMode = "openFilesOnly",
-            },
-        },
+    python = {
+      analysis = {
+        autoSearchPaths = true,
+        useLibraryCodeForTypes = true,
+        diagnosticMode = "openFilesOnly",
+      },
     },
+  },
 })
 
 -- Ruff
@@ -70,23 +58,14 @@ vim.lsp.config("ruff", {
     local executable = "ruff"
 
     if config.root_dir then
-      local local_ruff = vim.fs.joinpath(
-        config.root_dir,
-        ".venv",
-        "bin",
-        "ruff"
-      )
+      local local_ruff = vim.fs.joinpath(config.root_dir, ".venv", "bin", "ruff")
 
       if vim.fn.executable(local_ruff) == 1 then
         executable = local_ruff
       end
     end
 
-    return vim.lsp.rpc.start(
-      { executable, "server" },
-      dispatchers,
-      { cwd = config.root_dir }
-    )
+    return vim.lsp.rpc.start({ executable, "server" }, dispatchers, { cwd = config.root_dir })
   end,
 
   filetypes = { "python" },
