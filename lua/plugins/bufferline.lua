@@ -1,7 +1,7 @@
 require("bufferline").setup({
   options = {
     mode = "buffers",
-    diagnostics = false,
+    diagnostics = "nvim_lsp",
     modified_icon = "●",
     show_buffer_close_icons = false,
     show_close_icon = false,
@@ -11,9 +11,11 @@ require("bufferline").setup({
       {
         filetype = "NvimTree",
         text = "Explorer",
+        highlight = "Directory",
         text_align = "left",
-        separator = true,
+        separator = false,
       },
     },
   },
 })
+

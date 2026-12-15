@@ -45,3 +45,20 @@ set("n", "<leader>et", "<cmd>NvimTreeToggle<cr>", {
 set("n", "<leader>ee", "<cmd>NvimTreeFindFile<cr>", {
   desc = "Reveal current file",
 })
+
+-- Buffer management
+vim.keymap.set("n", "<leader>bc", "<cmd>bdelete<cr>", {
+  desc = "Close buffer",
+})
+
+vim.keymap.set("n", "<leader>br", "<cmd>BufferLineCloseRight<cr>", {
+  desc = "Close buffers to the right",
+})
+
+vim.keymap.set("n", "<leader>bl", "<cmd>BufferLineCloseLeft<cr>", {
+  desc = "Close buffers to the left",
+})
+
+vim.keymap.set("n", "<leader>bo", "<cmd>BufferLineCloseOthers<cr>", {
+  desc = "Close other buffers",
+})

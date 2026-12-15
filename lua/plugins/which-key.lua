@@ -9,6 +9,7 @@ wk.setup({
 })
 
 wk.add({
+  { "<leader>b", group = "Buffers" },
   { "<leader>c", group = "Code" },
   { "<leader>d", group = "Diagnostics" },
   { "<leader>e", group = "Explorer" },
