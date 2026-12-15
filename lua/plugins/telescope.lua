@@ -53,5 +53,4 @@ vim.keymap.set("n", "<leader>sm", pickers.man_pages, { desc = "Search Manuals" }
 
 vim.keymap.set("n", "<leader>sk", pickers.keymaps, { desc = "Search Keymaps" })
 vim.keymap.set("n", "<leader>sc", pickers.commands, { desc = "Search Commands" })
-vim.keymap.set("n", "<leader>so", pickers.oldfiles, { desc = "Search Recent Opened Files" })
-vim.keymap.set("n", "<leader>s/", pickers.current_buffer_fuzzy_find({ desc = "Search Current Buffer" }))
+
