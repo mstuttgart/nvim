@@ -22,6 +22,8 @@ conform.setup({
     markdown = { "prettier" },
     bash = { "shfmt" },
     sh = { "shfmt" },
+    meson = { "meson" },
+    xml = { "lemminx" },
   },
   formatters = {
     ruff_format = {
